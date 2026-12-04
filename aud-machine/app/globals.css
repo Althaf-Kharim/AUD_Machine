@@ -1,26 +1,98 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ---------- AUD Machine design tokens ---------- */
+@theme {
+  /* Navy and lime are measured from the official logo file.
+     Coral, mist and cream are estimated from the brochure. */
+  --color-navy: #011958;
+  --color-lime: #b0d503;
+  --color-coral: #ef4136;
+  --color-mist: #a9c6e8;
+  --color-cream: #faf6f2;
+
+  --font-heading: "Chakra Petch", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Outfit", ui-sans-serif, system-ui, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-navy);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-coral);
+    outline-offset: 3px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ---------- Buttons: chunky, squared, hard shadow (from the logo's shapes) ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 2px solid var(--color-navy);
+  border-radius: 0.75rem;
+  padding: 0.7rem 1.4rem;
+  font-weight: 600;
+  line-height: 1.2;
+  box-shadow: 3px 3px 0 0 var(--color-navy);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+.btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 0 var(--color-navy);
+}
+.btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 0 var(--color-navy);
+}
+.btn-primary {
+  background-color: var(--color-lime);
+  color: var(--color-navy);
+}
+.btn-outline {
+  background-color: transparent;
+  color: var(--color-navy);
+}
+.btn-dark {
+  background-color: var(--color-navy);
+  color: var(--color-cream);
+  border-color: var(--color-navy);
+  box-shadow: 3px 3px 0 0 var(--color-lime);
+}
+.btn-dark:hover {
+  box-shadow: 5px 5px 0 0 var(--color-lime);
+}
+
+/* ---------- Dotted red divider (as in the brochure) ---------- */
+.divider-squares {
+  height: 14px;
+  background:
+    linear-gradient(90deg, var(--color-coral) 50%, transparent 50%) 0 0 / 16px 6px repeat-x,
+    linear-gradient(90deg, var(--color-coral) 50%, transparent 50%) 0 8px / 16px 6px repeat-x;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .btn {
+    transition: none;
+  }
 }

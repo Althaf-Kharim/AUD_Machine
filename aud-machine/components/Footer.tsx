@@ -1,0 +1,100 @@
+import Link from "next/link";
+import Logo from "./Logo";
+import SquareDivider from "./SquareDivider";
+import { site, nav, footerLinks } from "@/lib/site";
+
+export default function Footer() {
+  const solutions = nav.find((n) => n.label === "Solutions")?.children ?? [];
+  const services = nav.find((n) => n.label === "Services")?.children ?? [];
+
+  return (
+    <footer className="bg-navy text-cream">
+      <SquareDivider />
+
+      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-3 lg:grid-cols-12">
+        {/* Brand + contact */}
+        <div className="md:col-span-3 lg:col-span-5">
+          <Logo layout="stacked" tone="light" className="h-24 w-auto" />
+          <p className="mt-5 max-w-sm text-cream/80">{site.description}</p>
+
+          <address className="mt-6 space-y-1 not-italic text-cream/90">
+            <p>{site.contact.address}</p>
+            <p>
+              <a
+                href={`tel:${site.contact.phone.replace(/\s/g, "")}`}
+                className="hover:text-lime"
+              >
+                {site.contact.phone}
+              </a>
+            </p>
+            <p>
+              <a href={`mailto:${site.contact.email}`} className="hover:text-lime">
+                {site.contact.email}
+              </a>
+            </p>
+          </address>
+
+          <ul className="mt-6 flex flex-wrap gap-2">
+            {site.social.map((s) => (
+              <li key={s.label}>
+                <a
+                  href={s.href}
+                  target={s.href === "#" ? undefined : "_blank"}
+                  rel="noopener noreferrer"
+                  className="inline-block rounded-lg border-2 border-cream/40 px-3 py-1.5 text-sm hover:border-lime hover:text-lime"
+                >
+                  {s.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Link columns */}
+        <FooterColumn title="Solutions" links={solutions} />
+        <FooterColumn title="Services" links={services} />
+        <FooterColumn title="Company" links={footerLinks.company} />
+      </div>
+
+      <div className="border-t border-cream/15">
+        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-5 text-sm text-cream/70 sm:px-6 md:flex-row md:items-center md:justify-between">
+          <p>
+            © {site.copyrightYear} {site.name}. {site.secondaryTagline}
+          </p>
+          <ul className="flex gap-5">
+            {footerLinks.legal.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} className="hover:text-lime">
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+function FooterColumn({
+  title,
+  links,
+}: {
+  title: string;
+  links: { label: string; href: string }[];
+}) {
+  return (
+    <div className="lg:col-span-2">
+      <h2 className="text-lg text-lime">{title}</h2>
+      <ul className="mt-4 space-y-2">
+        {links.map((l) => (
+          <li key={l.href}>
+            <Link href={l.href} className="text-cream/85 hover:text-lime">
+              {l.label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}

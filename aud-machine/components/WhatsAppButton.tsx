@@ -1,0 +1,30 @@
+import { site } from "@/lib/site";
+
+// Floating chat button, bottom-right on every page.
+export default function WhatsAppButton() {
+  return (
+    <a
+      href={`https://wa.me/${site.contact.whatsapp}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Chat on WhatsApp"
+      className="fixed bottom-4 right-4 z-40 inline-flex items-center gap-2 rounded-full border-2 border-navy bg-[#25D366] px-4 py-3 font-semibold text-navy shadow-[3px_3px_0_0_var(--color-navy)] transition hover:-translate-x-px hover:-translate-y-px hover:shadow-[5px_5px_0_0_var(--color-navy)]"
+    >
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 24 24"
+        width="22"
+        height="22"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <path d="M4 4h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H10l-5 4v-4H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z" />
+        <path d="M8 9.5h8M8 12.5h5" />
+      </svg>
+      <span className="hidden sm:inline">Chat with us</span>
+    </a>
+  );
+}
