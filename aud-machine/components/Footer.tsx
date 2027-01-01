@@ -3,9 +3,16 @@ import Logo from "./Logo";
 import SquareDivider from "./SquareDivider";
 import { site, nav, footerLinks } from "@/lib/site";
 
+function isPlaceholder(value: string): boolean {
+  return !value.trim() || /xxxx|placeholder/i.test(value);
+}
+
 export default function Footer() {
   const solutions = nav.find((n) => n.label === "Solutions")?.children ?? [];
   const services = nav.find((n) => n.label === "Services")?.children ?? [];
+  const { phone, email, address } = site.contact;
+  const phoneReady = !isPlaceholder(phone);
+  const emailReady = !isPlaceholder(email);
 
   return (
     <footer className="bg-navy text-cream">
@@ -18,19 +25,27 @@ export default function Footer() {
           <p className="mt-5 max-w-sm text-cream/80">{site.description}</p>
 
           <address className="mt-6 space-y-1 not-italic text-cream/90">
-            <p>{site.contact.address}</p>
+            <p>{address}</p>
             <p>
-              <a
-                href={`tel:${site.contact.phone.replace(/\s/g, "")}`}
-                className="hover:text-lime"
-              >
-                {site.contact.phone}
-              </a>
+              {phoneReady ? (
+                <a
+                  href={`tel:${phone.replace(/[^\d+]/g, "")}`}
+                  className="hover:text-lime"
+                >
+                  {phone}
+                </a>
+              ) : (
+                phone
+              )}
             </p>
             <p>
-              <a href={`mailto:${site.contact.email}`} className="hover:text-lime">
-                {site.contact.email}
-              </a>
+              {emailReady ? (
+                <a href={`mailto:${email}`} className="hover:text-lime">
+                  {email}
+                </a>
+              ) : (
+                email
+              )}
             </p>
           </address>
 

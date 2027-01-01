@@ -2,9 +2,15 @@ import { site } from "@/lib/site";
 
 // Floating chat button, bottom-right on every page.
 export default function WhatsAppButton() {
+  const whatsapp = site.contact.whatsapp;
+  // Hide while placeholder X's or non-digits remain.
+  if (!/^\d{8,15}$/.test(whatsapp)) {
+    return null;
+  }
+
   return (
     <a
-      href={`https://wa.me/${site.contact.whatsapp}`}
+      href={`https://wa.me/${whatsapp}`}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat on WhatsApp"
