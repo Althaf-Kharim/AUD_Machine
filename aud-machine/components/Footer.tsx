@@ -13,6 +13,9 @@ export default function Footer() {
   const { phone, email, address } = site.contact;
   const phoneReady = !isPlaceholder(phone);
   const emailReady = !isPlaceholder(email);
+  const liveSocial = site.social.filter(
+    (s) => s.href.trim() && s.href.trim() !== "#",
+  );
 
   return (
     <footer className="bg-navy text-cream">
@@ -49,20 +52,22 @@ export default function Footer() {
             </p>
           </address>
 
-          <ul className="mt-6 flex flex-wrap gap-2">
-            {site.social.map((s) => (
-              <li key={s.label}>
-                <a
-                  href={s.href}
-                  target={s.href === "#" ? undefined : "_blank"}
-                  rel="noopener noreferrer"
-                  className="inline-block rounded-lg border-2 border-cream/40 px-3 py-1.5 text-sm hover:border-lime hover:text-lime"
-                >
-                  {s.label}
-                </a>
-              </li>
-            ))}
-          </ul>
+          {liveSocial.length > 0 && (
+            <ul className="mt-6 flex flex-wrap gap-2">
+              {liveSocial.map((s) => (
+                <li key={s.label}>
+                  <a
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-block rounded-lg border-2 border-cream/40 px-3 py-1.5 text-sm hover:border-lime hover:text-lime"
+                  >
+                    {s.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
 
         {/* Link columns */}

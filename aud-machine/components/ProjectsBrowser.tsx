@@ -29,10 +29,20 @@ export default function ProjectsBrowser() {
     <div className="space-y-10">
       <div className="space-y-5 rounded-xl border-2 border-navy/15 bg-haze p-5 sm:p-6">
         <div>
-          <p className="text-sm font-semibold text-navy">Filter by grade band</p>
-          <div className="mt-2 flex flex-wrap gap-2">
+          <p
+            id="filter-grade-label"
+            className="text-sm font-semibold text-navy"
+          >
+            Filter by grade band
+          </p>
+          <div
+            role="group"
+            aria-labelledby="filter-grade-label"
+            className="mt-2 flex flex-wrap gap-2"
+          >
             <button
               type="button"
+              aria-pressed={selectedBand === "all"}
               onClick={() => setSelectedBand("all")}
               className={`btn cursor-pointer px-3 py-1.5 text-sm ${
                 selectedBand === "all" ? "btn-primary" : "btn-outline bg-white"
@@ -44,6 +54,7 @@ export default function ProjectsBrowser() {
               <button
                 key={band.id}
                 type="button"
+                aria-pressed={selectedBand === band.id}
                 onClick={() => setSelectedBand(band.id)}
                 className={`btn cursor-pointer px-3 py-1.5 text-sm ${
                   selectedBand === band.id
@@ -58,12 +69,22 @@ export default function ProjectsBrowser() {
         </div>
 
         <div>
-          <p className="text-sm font-semibold text-navy">Filter by STEM subject</p>
-          <div className="mt-2 flex flex-wrap gap-2">
+          <p
+            id="filter-subject-label"
+            className="text-sm font-semibold text-navy"
+          >
+            Filter by STEM subject
+          </p>
+          <div
+            role="group"
+            aria-labelledby="filter-subject-label"
+            className="mt-2 flex flex-wrap gap-2"
+          >
             {SUBJECTS.map((subject) => (
               <button
                 key={subject}
                 type="button"
+                aria-pressed={selectedSubject === subject}
                 onClick={() => setSelectedSubject(subject)}
                 className={`btn cursor-pointer px-3 py-1.5 text-sm ${
                   selectedSubject === subject
@@ -77,7 +98,7 @@ export default function ProjectsBrowser() {
           </div>
         </div>
 
-        <p className="text-sm font-medium text-navy/80">
+        <p aria-live="polite" className="text-sm font-medium text-navy/80">
           Showing {visibleCount} project{visibleCount === 1 ? "" : "s"} from the
           AY 2027–28 curriculum.
         </p>
