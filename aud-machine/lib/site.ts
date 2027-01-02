@@ -12,10 +12,10 @@ export const site = {
   // PLACEHOLDER: set NEXT_PUBLIC_SITE_URL to the production domain at launch
   url: (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/+$/, ""),
 
-  // PLACEHOLDER: replace remaining email, Web3Forms key, domain and social links
+  // PLACEHOLDER: official domain email pending domain purchase; also set Web3Forms key & socials
   contact: {
     phone: "+91 8088063325",
-    email: "XXXXXXXXXX@XXXXXXXX.com",
+    email: "TODO_DOMAIN_EMAIL",
     address: "#57, Hesserghatta Main Road, Bengaluru",
     whatsapp: "918088063325", // digits only, with country code
   },

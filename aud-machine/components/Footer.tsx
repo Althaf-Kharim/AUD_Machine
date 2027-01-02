@@ -4,7 +4,7 @@ import SquareDivider from "./SquareDivider";
 import { site, nav, footerLinks } from "@/lib/site";
 
 function isPlaceholder(value: string): boolean {
-  return !value.trim() || /xxxx|placeholder/i.test(value);
+  return !value.trim() || /xxxx|placeholder|todo_domain/i.test(value);
 }
 
 export default function Footer() {
@@ -47,7 +47,10 @@ export default function Footer() {
                   {email}
                 </a>
               ) : (
-                email
+                <span className="inline-flex items-center gap-1.5 text-xs text-cream/75">
+                  <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-coral" />
+                  Official email pending domain purchase
+                </span>
               )}
             </p>
           </address>

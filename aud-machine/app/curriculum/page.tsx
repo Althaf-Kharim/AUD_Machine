@@ -52,7 +52,7 @@ export default function CurriculumPage() {
         </section>
       </DomainBackdrop>
 
-      <ProgramDataStrip tone="light" showBreakdown={false} showCta={false} />
+      <ProgramDataStrip tone="light" showCta={false} />
 
       {/* Grade-band Cover Cards (Overview & competencies only — full chapter syllabus shared on consultation) */}
       <DomainBackdrop domain="all" surface="ivory" className="border-y border-navy/10">

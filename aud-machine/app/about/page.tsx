@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import DomainBackdrop from "@/components/DomainBackdrop";
 import PageVisualBand from "@/components/PageVisualBand";
-import ProgramDataStrip from "@/components/ProgramDataStrip";
 import { pillars } from "@/lib/content";
 import { differences } from "@/lib/home";
 import { site } from "@/lib/site";
@@ -57,8 +56,6 @@ export default function AboutPage() {
           heading="Collaborative learning, spatial planning & iteration"
           tone="light"
         />
-
-        <ProgramDataStrip tone="light" showBreakdown />
 
         <div className="aud-shell space-y-16 py-16">
         <section>

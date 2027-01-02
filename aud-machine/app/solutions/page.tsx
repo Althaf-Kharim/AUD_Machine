@@ -11,8 +11,8 @@ export const metadata: Metadata = {
 
 const tones = {
   navy: "bg-navy text-cream",
-  lime: "bg-lime text-navy",
-  mist: "bg-mist text-navy",
+  lime: "bg-lime/25 text-navy",
+  mist: "bg-mist/50 text-navy",
   cream: "bg-white text-navy",
 } as const;
 
@@ -20,20 +20,20 @@ const comparisons = [
   {
     lab: "Composite Skill Lab",
     href: "/solutions/composite-skill-lab",
-    focus: "Multi-sector skill education across machines and materials, life forms, and human services.",
-    note: "Aligned to CBSE Composite Skill Lab guidelines; we are not a CBSE-authorised vendor.",
+    focus: "NEP 2020 / NCF-SE 2023 multi-sector skill lab: Kaushal Bodh (6–8) & Kaushal Vikas (9–10) across Life Forms, Machines & Materials, and Human Services.",
+    note: "600 sq ft (or two 400 sq ft labs) · Aug 2027 existing-school target. AUD Machine is not a CBSE-authorised vendor.",
   },
   {
     lab: "Atal Tinkering Lab",
     href: "/solutions/atal-tinkering-lab",
-    focus: "Open-ended tinkering, electronics, prototyping and student innovation projects.",
-    note: "Per CBSE guidance, an ATL cannot be converted into a Composite Skill Lab.",
+    focus: "AIM (NITI Aayog) Grades VI–X tinkering space for electronics, 3D printing, prototyping, and structured mentorship.",
+    note: "750 sq ft baseline · grant-aligned framing. Per CBSE guidance, an ATL cannot be converted into a CSL.",
   },
   {
     lab: "STEM and Robotics Lab",
     href: "/solutions/stem-robotics-lab",
     focus: "Structured electronics, sensors, microcontrollers, coding, robotics, IoT and AI projects.",
-    note: "Pairs with our grade-wise 5E curriculum and project pathway.",
+    note: "Pairs with our grade-wise 5E curriculum and teacher enablement.",
   },
   {
     lab: "Makerspace Lab",

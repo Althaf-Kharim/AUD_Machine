@@ -1,4 +1,4 @@
-// Central registry of all 27 unbranded, enhanced AUD Machine visuals.
+// Central registry of all 26 unbranded, enhanced AUD Machine visuals.
 // Strict rule: each image is assigned to ONE unique content-page slot so zero images repeat across pages.
 // All filenames use lowercase public/images/photos/ for Linux/Vercel compatibility.
 
@@ -150,18 +150,6 @@ export const allMedia: MediaItem[] = [
     category: "3D & Makerspace",
     aspect: "16:9",
     visualNote: "Enhanced lab view",
-    assignedPage: "Atal Tinkering Lab",
-    assignedHref: "/solutions/atal-tinkering-lab",
-  },
-  {
-    id: "modular-rover-kit",
-    src: "/images/photos/modular-rover-kit.png",
-    alt: "Blue, grey, and black brick-built mechanical rover resting on a smooth unbranded lime-green storage bin",
-    title: "Modular Mechanical Rover",
-    caption: "Reconfigurable structural parts for testing torque, balance, and chassis ideas fast.",
-    category: "Robotics & Sensors",
-    aspect: "4:3",
-    visualNote: "Enhanced hardware view",
     assignedPage: "Atal Tinkering Lab",
     assignedHref: "/solutions/atal-tinkering-lab",
   },

@@ -40,7 +40,10 @@ export default function TeacherTrainingPage() {
       <DomainBackdrop domain="stem" surface="ivory" className="border-b border-navy/10">
         <section className="bg-transparent">
           <div className="aud-shell py-16">
-          <h1 className="text-3xl sm:text-5xl">Teacher training</h1>
+          <p className="inline-flex items-center gap-2 rounded-full border border-navy/15 bg-lime/20 px-3.5 py-1 font-heading text-xs font-bold uppercase tracking-wider text-navy">
+            Educator Enablement
+          </p>
+          <h1 className="mt-4 text-3xl sm:text-5xl">Teacher training</h1>
           <p className="mt-5 max-w-2xl text-lg">
             A lab succeeds when teachers feel comfortable running it. Our
             training prepares your staff to facilitate hands-on STEM sessions

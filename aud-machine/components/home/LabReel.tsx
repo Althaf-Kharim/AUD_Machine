@@ -13,7 +13,6 @@ const homeReelIds = [
   "robotics-sensor-build",
   "block-city-build",
   "instructor-4wd-bench",
-  "modular-rover-kit",
   "drone-controller-build",
 ];
 

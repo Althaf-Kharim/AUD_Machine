@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 };
 
 function isPlaceholder(value: string): boolean {
-  return !value.trim() || /xxxx|placeholder/i.test(value);
+  return !value.trim() || /xxxx|placeholder|todo_domain/i.test(value);
 }
 
 export default function TermsPage() {
@@ -111,7 +111,7 @@ export default function TermsPage() {
                 {email}
               </a>
             ) : (
-              email
+              <span>Pending domain purchase</span>
             )}
           </p>
         </address>
