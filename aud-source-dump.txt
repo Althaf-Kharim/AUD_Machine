@@ -1,0 +1,440 @@
+﻿# MASTER DEVELOPMENT PROMPT — AUD MACHINE HARDWARE STORE
+## Complete RoboForge E-Commerce Experience Integration
+
+You are working on the existing AUD Machine website. I want to develop a complete, independent-feeling hardware e-commerce platform within the existing website, accessible through the **Shop Now** button in the main navigation.
+
+### 1. CORE OBJECTIVE
+
+Previously, I developed a complete robotics and electronics e-commerce platform called RoboForge. I want to recreate that entire shopping experience and its functionality under the AUD Machine brand.
+
+This is NOT a basic product listing page.
+
+I want the complete original e-commerce experience, including:
+- Complete product catalogue.
+- Multiple product categories and subcategories.
+- Product details and specifications.
+- Search and filtering.
+- Shopping cart.
+- Checkout process.
+- Customer accounts.
+- Order tracking and order management.
+- Payment management.
+- Bulk quotation and BOM requests.
+- Mentorship and customer support integration where applicable.
+- Complete administrator dashboard.
+- Product and inventory management.
+
+I already have the master product catalogue. Do not create an arbitrary replacement catalogue. Build the system to accommodate my existing catalogue and its data structure.
+
+### 2. SHOP NOW — SEPARATE SHOPPING INTERFACE
+
+When a visitor clicks the existing Shop Now button, open a dedicated shopping interface.
+
+It should feel like a complete hardware store, rather than simply displaying products inside the existing homepage.
+
+Create a dedicated shop route, preferably `/shop`.
+
+The store should have its own:
+- Shopping navigation.
+- Product category navigation.
+- Search functionality.
+- Product listing interface.
+- Cart.
+- Checkout.
+- Customer account access.
+- Order history.
+- Customer support.
+
+Maintain a clear way to return to the main AUD Machine website.
+
+### 3. BRANDING AND DESIGN
+
+IMPORTANT: Use the existing AUD Machine website's visual identity.
+
+Do not copy RoboForge's old colours or branding.
+
+Use the existing AUD Machine design language:
+- Deep navy blue for primary branding and important elements.
+- Lime green for highlights, selected states and important actions.
+- Warm off-white and cream backgrounds.
+- White product cards.
+- Subtle grey borders and separators.
+- Navy typography.
+- Clean, subtle shadows.
+
+Avoid excessive saturation, overly dark backgrounds, unnecessary gradients and visually heavy sections.
+
+The shop must feel like a natural extension of the existing AUD Machine website.
+
+Maintain:
+- Existing typography wherever practical.
+- Consistent button styling.
+- Consistent border radii.
+- Consistent spacing.
+- Responsive layouts.
+- Professional product photography.
+
+The overall experience should be modern, premium, minimal and technical.
+
+### 4. PRODUCT CATALOGUE AND CATEGORIES
+
+Recreate a comprehensive catalogue structure suitable for robotics, electronics, STEM education and hardware procurement.
+
+Initial category structure:
+
+1. Microcontrollers & Development Boards
+2. Sensors & Modules
+3. Motors, Wheels & Chassis
+4. Communication Modules
+5. Power Systems
+6. Electronics Basics
+7. Tools & Equipment
+8. Robot Chassis & Mechanical Parts
+9. Robotics & STEM Kits
+10. DIY Robotics Projects
+11. Drone Components & Kits
+12. 3D Printing & Prototyping
+13. Lab Tools & Consumables
+
+Support nested subcategories.
+
+Every product should support:
+- Product name.
+- SKU/product code.
+- Category and subcategory.
+- Product images.
+- Short description.
+- Detailed description.
+- Key specifications.
+- Technical specifications.
+- Selling price.
+- MRP.
+- Discount.
+- Stock availability.
+- Brand/manufacturer.
+- Product status.
+- Related products.
+
+Product pages should have a professional technical layout with clearly separated specifications, descriptions, images and purchasing information.
+
+### 5. PRODUCT DISCOVERY
+
+Implement:
+- Global product search.
+- Search suggestions.
+- Category filters.
+- Subcategory filters.
+- Price filters.
+- Availability filters.
+- Brand filters.
+- Sorting by price, newest and relevance.
+- Product comparison where practical.
+- Related and recommended products.
+
+Search should work across product names, SKUs, descriptions and specifications.
+
+### 6. CART AND CHECKOUT
+
+Recreate the complete shopping workflow.
+
+Cart functionality:
+- Add products.
+- Remove products.
+- Change quantities.
+- Update totals automatically.
+- Show stock availability.
+- Persist cart between sessions.
+- Display subtotal, discounts, shipping and final amount.
+
+Checkout should include:
+
+1. Customer information.
+2. Delivery address.
+3. Order summary.
+4. Payment selection.
+5. Order confirmation.
+
+Support guest checkout and registered customer checkout.
+
+### 7. PAYMENT SYSTEM
+
+Create a payment architecture that supports multiple payment methods.
+
+Required payment options:
+
+- UPI ID.
+- Dynamic UPI QR code.
+- UPI applications where supported.
+- Debit cards.
+- Credit cards.
+- Net banking.
+- Other payment methods supported by the selected payment gateway.
+- Cash on Delivery, if enabled by the administrator.
+
+Important:
+Do not use a static QR code that cannot correctly reflect the order amount.
+
+UPI payments must display the correct amount and merchant details.
+
+For online payments, use a properly integrated payment gateway such as Razorpay when credentials and account configuration are available.
+
+Implement secure payment verification through backend/webhook verification.
+
+Never mark an order as paid merely because a customer uploaded a screenshot or entered a transaction ID.
+
+Provide manual payment verification as a separate administrator-controlled option if needed.
+
+Do not expose secret API keys in frontend code.
+
+### 8. ORDER MANAGEMENT
+
+Create a complete customer order management system.
+
+Order statuses:
+- Payment Details Received.
+- Payment Received.
+- Order Confirmed.
+- Processing.
+- Shipped.
+- Out for Delivery.
+- Delivered.
+- Cancelled.
+- Refunded.
+
+Customers should be able to:
+- View orders.
+- View order details.
+- Track order status.
+- Access payment information.
+- Contact support regarding a particular order.
+
+Administrators should be able to update order statuses and manage the complete order lifecycle.
+
+### 9. BULK QUOTATION AND BOM SYSTEM
+
+This is particularly important because AUD Machine will also serve schools, institutions and robotics laboratories.
+
+Create a professional Request BOM / Bulk Quote system.
+
+Customers should be able to:
+- Shortlist multiple products.
+- Add required quantities.
+- View their quotation list.
+- Submit a complete component list.
+- Upload a BOM file (Excel, CSV or PDF).
+- Enter institution/school details.
+- Provide contact information.
+- Add additional requirements.
+
+The administrator should receive these requests in the dashboard and be able to respond with quotations.
+
+This should be independent of normal shopping checkout.
+
+### 10. COMPLETE ADMIN DASHBOARD
+
+Recreate the original RoboForge-style admin functionality.
+
+The administrator must be able to manage the entire store without modifying source code.
+
+Create dedicated sections:
+
+**A. Dashboard**
+- Total products.
+- Total orders.
+- Revenue.
+- Pending orders.
+- Low-stock products.
+- Recent orders.
+- Pending quotation requests.
+
+**B. Product Management**
+- Add products.
+- Edit products.
+- Delete products.
+- Activate/deactivate products.
+- Manage product images.
+- Update prices.
+- Update stock.
+- Manage specifications.
+- Assign categories and subcategories.
+
+**C. Bulk Catalogue Import**
+Support CSV and Excel imports.
+
+The import system must correctly map:
+- Product name.
+- SKU.
+- Category.
+- Subcategory.
+- Description.
+- Key specifications.
+- Technical specifications.
+- Price.
+- MRP.
+- Stock.
+- Image URL.
+
+Provide column mapping, validation, duplicate SKU detection and import previews.
+
+Preserve existing product data during updates unless explicitly instructed to overwrite it.
+
+**D. Category Management**
+- Create categories.
+- Edit categories.
+- Create subcategories.
+- Reorder categories.
+- Enable/disable categories.
+
+**E. Order Management**
+- View orders.
+- View customer details.
+- Verify payments.
+- Update order statuses.
+- Manage cancellations and refunds.
+- Add shipment information.
+
+**F. Customer Management**
+- View customers.
+- View customer order history.
+- Manage customer accounts.
+
+**G. Quotation Management**
+- View BOM requests.
+- Download submitted files.
+- Prepare quotations.
+- Update quotation status.
+- Contact customers.
+
+**H. Payment Management**
+- Configure payment methods.
+- Enable/disable payment options.
+- View transactions.
+- Manage manual payment verification.
+
+**I. Store Settings**
+- Shipping settings.
+- Tax settings.
+- Contact details.
+- Email notifications.
+- Store information.
+
+### 11. EMAIL AUTOMATION
+
+Integrate the store with AUD Machine's official business email infrastructure.
+
+Support transactional email notifications for:
+
+- Order placement.
+- Payment details received.
+- Payment confirmation.
+- Order confirmation.
+- Order processing.
+- Shipping updates.
+- Delivery confirmation.
+- Order cancellation.
+- Refund updates.
+- Quotation submission.
+- Quotation responses.
+- Customer support enquiries.
+
+Use configurable sender addresses.
+
+Keep customer-facing communication separate from internal administrator notifications.
+
+### 12. WHATSAPP AND EMAIL SUPPORT
+
+Include both WhatsApp and email support wherever customers need assistance.
+
+Examples:
+- Product enquiries.
+- Order enquiries.
+- Payment assistance.
+- Bulk quotation enquiries.
+- General support.
+
+Ensure that each button redirects to the appropriate contact channel.
+
+Do not use one generic email redirect for every purpose.
+
+### 13. CUSTOMER ACCOUNT SYSTEM
+
+Provide:
+- Registration.
+- Login.
+- Forgot password.
+- Profile management.
+- Saved delivery addresses.
+- Order history.
+- Order details.
+- Wishlist.
+- Cart persistence.
+
+Implement appropriate authentication and access control.
+
+### 14. TECHNICAL REQUIREMENTS
+
+Before implementation, inspect the existing AUD Machine website and identify its current framework, routing, styling system, authentication and database architecture.
+
+Reuse the existing architecture wherever possible.
+
+Do not rebuild or damage the existing AUD Machine homepage, About, Solutions, Curriculum, Gallery or Contact sections.
+
+The shop should be modular and independently maintainable.
+
+Use a proper database-backed system rather than hardcoded product arrays.
+
+Implement role-based access control:
+- Administrator.
+- Customer.
+
+Protect administrator routes and backend operations.
+
+Ensure that:
+- Product changes reflect immediately on the storefront.
+- Orders are stored persistently.
+- Cart data is maintained.
+- Customer information is protected.
+- Payment verification is secure.
+- All forms have validation.
+- Loading, empty and error states are implemented.
+- The interface works on desktop, tablet and mobile.
+
+### 15. IMPLEMENTATION APPROACH
+
+Do not attempt to build everything as one large, unstructured component.
+
+Develop this in properly separated modules.
+
+Suggested development phases:
+
+Phase 1: Store layout, navigation, branding and category structure.
+
+Phase 2: Product catalogue, product details, search and filters.
+
+Phase 3: Cart, customer accounts and checkout.
+
+Phase 4: Payment integration and order management.
+
+Phase 5: BOM and bulk quotation system.
+
+Phase 6: Administrator dashboard and bulk product import.
+
+Phase 7: Email automation, WhatsApp support and notifications.
+
+Phase 8: Testing, responsive optimisation, security and performance.
+
+Do not replace working functionality with static demonstrations.
+
+Every button, form, filter, administrative action and checkout step must perform its intended function.
+
+### FINAL INSTRUCTION
+
+The objective is to recreate the complete functionality and shopping experience of the previous RoboForge platform under the AUD Machine brand.
+
+Only the brand identity, colours, typography and visual styling should change to match AUD Machine.
+
+Preserve the original e-commerce concept, catalogue management workflow, product administration, checkout experience, order management and quotation functionality.
+
+Build a professional, scalable hardware commerce platform suitable for individual makers, students, schools, colleges, STEM laboratories and institutional procurement.
+
+First inspect the existing website and propose the implementation architecture. Do not start modifying existing working sections until the integration approach is clear.
