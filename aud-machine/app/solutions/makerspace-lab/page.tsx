@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import DomainBackdrop from "@/components/DomainBackdrop";
+import DomainMotionGraphic from "@/components/DomainMotionGraphic";
 import PageVisualBand from "@/components/PageVisualBand";
 
 export const metadata: Metadata = {
@@ -49,14 +51,19 @@ export default function MakerspaceLabPage() {
         </div>
       </section>
 
-      <PageVisualBand
-        mediaIds={["stem-lab-smart-display", "block-city-build"]}
-        eyebrow="Design & build"
-        heading="From collaborative blocks to open prototyping"
-        tone="haze"
-      />
+      <DomainBackdrop domain="atl" surface="ivory">
+        <PageVisualBand
+          mediaIds={["3d-printing-gears", "hero-lab"]}
+          eyebrow="Design & fabrication"
+          heading="3D printing, mechanisms & open workbenches"
+          tone="light"
+        />
 
-      <div className="mx-auto max-w-4xl space-y-16 px-4 py-16 sm:px-6">
+        <div className="mx-auto max-w-4xl px-4 pb-6 sm:px-6">
+          <DomainMotionGraphic variant="atl" />
+        </div>
+
+        <div className="mx-auto max-w-4xl space-y-16 px-4 py-16 sm:px-6">
         <section>
           <h2 className="text-2xl sm:text-3xl">Inside a makerspace</h2>
           <p className="mt-3 text-lg">
@@ -115,7 +122,8 @@ export default function MakerspaceLabPage() {
             Book a consultation
           </Link>
         </section>
-      </div>
+        </div>
+      </DomainBackdrop>
     </>
   );
 }

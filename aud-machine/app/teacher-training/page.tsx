@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import DomainBackdrop from "@/components/DomainBackdrop";
 import PageVisualBand from "@/components/PageVisualBand";
 import { fiveE } from "@/lib/content";
 
@@ -55,14 +56,15 @@ export default function TeacherTrainingPage() {
         </div>
       </section>
 
-      <PageVisualBand
-        mediaIds={["instructor-4wd-bench", "coding-led-breadboard"]}
-        eyebrow="Educator enablement"
-        heading="Hands-on prep before classroom delivery"
-        tone="haze"
-      />
+      <DomainBackdrop domain="stem" surface="ivory">
+        <PageVisualBand
+          mediaIds={["teacher-training-workshop", "instructor-4wd-bench"]}
+          eyebrow="Educator enablement"
+          heading="Hands-on prep before classroom delivery"
+          tone="light"
+        />
 
-      <div className="mx-auto max-w-4xl space-y-16 px-4 py-16 sm:px-6">
+        <div className="mx-auto max-w-4xl space-y-16 px-4 py-16 sm:px-6">
         <section>
           <h2 className="text-2xl sm:text-3xl">Flexible training formats</h2>
           <p className="mt-3 text-lg">
@@ -127,7 +129,8 @@ export default function TeacherTrainingPage() {
             Book a consultation
           </Link>
         </section>
-      </div>
+        </div>
+      </DomainBackdrop>
     </>
   );
 }

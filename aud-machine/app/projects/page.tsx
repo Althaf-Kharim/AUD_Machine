@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import DomainBackdrop from "@/components/DomainBackdrop";
+import DomainMotionGraphic from "@/components/DomainMotionGraphic";
 import PageVisualBand from "@/components/PageVisualBand";
 import ProjectsBrowser from "@/components/ProjectsBrowser";
 
@@ -32,14 +34,19 @@ export default function ProjectsPage() {
         </div>
       </section>
 
-      <PageVisualBand
-        mediaIds={["modular-rover-kit", "drone-controller-build"]}
-        eyebrow="Prototype snapshots"
-        heading="Hardware builds across grades"
-        tone="haze"
-      />
+      <DomainBackdrop domain="ai" surface="ivory">
+        <PageVisualBand
+          mediaIds={["drone-controller-build", "ai-computer-vision"]}
+          eyebrow="Prototype snapshots"
+          heading="Flight engineering & computer vision builds"
+          tone="light"
+        />
 
-      <div className="mx-auto max-w-5xl space-y-16 px-4 py-16 sm:px-6">
+        <div className="mx-auto max-w-5xl px-4 pb-6 sm:px-6">
+          <DomainMotionGraphic variant="ai" />
+        </div>
+
+        <div className="mx-auto max-w-5xl space-y-16 px-4 py-16 sm:px-6">
         <ProjectsBrowser />
 
         <section className="rounded-xl bg-navy p-8 text-cream sm:p-12">
@@ -54,7 +61,8 @@ export default function ProjectsPage() {
             Book a consultation
           </Link>
         </section>
-      </div>
+        </div>
+      </DomainBackdrop>
     </>
   );
 }

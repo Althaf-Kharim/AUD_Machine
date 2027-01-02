@@ -3,10 +3,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
-import { mediaLibrary, type MediaItem } from "@/lib/media";
+import { allMedia, type MediaItem } from "@/lib/media";
 
-// Curated 6-item teaser on the homepage so visuals stay spread cleanly across pages.
-// Visitors can explore all 14 unbranded visuals + verified data on /gallery.
+// Parked teaser component — removed from app/page.tsx in Step 12 to enforce zero
+// repeated images across pages. All 24 visuals live uniquely on their assigned
+// pages and are indexed on /gallery.
 const homeReelIds = [
   "stem-lab-hero-angle",
   "robotics-sensor-build",
@@ -20,8 +21,7 @@ const teaserCategories = [
   "All",
   "Lab Spaces",
   "Robotics & Sensors",
-  "Early STEM & Blocks",
-  "Prototypes",
+  "Early STEM",
   "Drone Club",
   "Teacher Prep",
 ] as const;
@@ -30,7 +30,7 @@ type TeaserCategory = (typeof teaserCategories)[number];
 
 export default function LabReel({
   items = homeReelIds
-    .map((id) => mediaLibrary.find((m) => m.id === id))
+    .map((id) => allMedia.find((m) => m.id === id))
     .filter((m): m is MediaItem => Boolean(m)),
 }: {
   items?: MediaItem[];
@@ -85,7 +85,7 @@ export default function LabReel({
           </div>
 
           <Link href="/gallery" className="btn btn-lime-on-dark shrink-0">
-            View all {mediaLibrary.length} visuals &amp; data
+            View all {allMedia.length} visuals &amp; data
           </Link>
         </div>
 
@@ -167,7 +167,7 @@ export default function LabReel({
                       {item.title}
                     </h3>
                     <p className="mt-1 line-clamp-2 text-sm text-white/75">
-                      {item.subtitle}
+                      {item.caption}
                     </p>
                   </div>
                 </button>
@@ -207,7 +207,7 @@ export default function LabReel({
                 <p className="mt-1 font-heading text-lg font-bold text-white">
                   {activeItem.title}
                 </p>
-                <p className="text-sm text-white/80">{activeItem.subtitle}</p>
+                <p className="text-sm text-white/80">{activeItem.caption}</p>
               </div>
               <div className="flex items-center gap-2">
                 {visible.length > 1 && (

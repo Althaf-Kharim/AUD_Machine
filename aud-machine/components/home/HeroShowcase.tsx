@@ -2,9 +2,11 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
+import { mediaById } from "@/lib/media";
 import { heroSlides, type ShowcaseSlide } from "@/lib/showcase";
 
 const INTERVAL_MS = 5200;
+const MOTIONS = ["zoom-in", "pan-right", "zoom-out", "pan-left"] as const;
 
 function subscribeReducedMotion(onChange: () => void) {
   const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -64,6 +66,8 @@ export default function HeroShowcase({
         {slides.map((slide, i) => {
           const isActive = i === index;
           const missing = failedSrcs[slide.src];
+          const motion = MOTIONS[i % MOTIONS.length];
+          const category = mediaById[slide.id]?.category ?? "Lab Spaces";
           return (
             <div
               key={slide.id}
@@ -72,18 +76,7 @@ export default function HeroShowcase({
                 isActive ? "z-10 opacity-100" : "z-0 opacity-0 pointer-events-none"
               }`}
             >
-              {!missing && slide.type === "video" ? (
-                <video
-                  src={slide.src}
-                  poster={slide.poster}
-                  autoPlay={isActive && !reducedMotion}
-                  muted
-                  loop
-                  playsInline
-                  onError={() => markFailed(slide.src)}
-                  className="h-full w-full object-cover"
-                />
-              ) : !missing ? (
+              {!missing ? (
                 <Image
                   src={slide.src}
                   alt={slide.alt}
@@ -92,16 +85,16 @@ export default function HeroShowcase({
                   sizes="(min-width: 1024px) 44vw, 100vw"
                   onError={() => markFailed(slide.src)}
                   className={`object-cover ${
-                    isActive && !reducedMotion ? `ken-burns-${slide.motion}` : ""
+                    isActive && !reducedMotion ? `ken-burns-${motion}` : ""
                   }`}
                 />
               ) : (
                 <div className="photo-placeholder flex h-full w-full flex-col items-center justify-center p-6 text-center">
                   <span className="rounded-md bg-navy px-3 py-1 font-heading text-xs font-bold uppercase tracking-wider text-lime">
-                    {slide.category}
+                    {category}
                   </span>
                   <p className="mt-3 max-w-xs rounded-lg bg-white/95 px-4 py-2 font-heading text-base font-bold text-navy">
-                    {slide.title}
+                    {slide.label}
                   </p>
                 </div>
               )}
@@ -119,7 +112,7 @@ export default function HeroShowcase({
         <div className="absolute inset-x-3 top-3 z-20 flex items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-1.5">
             <span className="rounded-md border border-lime/60 bg-navy/85 px-2.5 py-1 font-heading text-[11px] font-bold uppercase tracking-wider text-lime backdrop-blur-sm">
-              {active.category}
+              {mediaById[active.id]?.category ?? "Lab Spaces"}
             </span>
             <span className="rounded-md bg-white/90 px-2 py-1 text-[11px] font-medium text-navy backdrop-blur-sm">
               {active.visualNote}
@@ -134,10 +127,10 @@ export default function HeroShowcase({
         <div className="absolute inset-x-4 bottom-4 z-20 flex items-end justify-between gap-3">
           <div className="min-w-0 text-white">
             <p className="truncate font-heading text-base font-bold leading-snug sm:text-lg">
-              {active.title}
+              {active.label}
             </p>
             <p className="mt-0.5 line-clamp-2 text-xs text-white/85 sm:text-sm">
-              {active.subtitle}
+              {active.caption}
             </p>
           </div>
         </div>
@@ -170,7 +163,7 @@ export default function HeroShowcase({
               type="button"
               role="tab"
               aria-selected={i === index}
-              aria-label={`Slide ${i + 1}: ${s.title}`}
+              aria-label={`Slide ${i + 1}: ${s.label}`}
               onClick={() => setIndex(i)}
               className={`h-2.5 rounded-full transition-all duration-300 ${
                 i === index

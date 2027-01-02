@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import DomainBackdrop from "@/components/DomainBackdrop";
+import DomainMotionGraphic from "@/components/DomainMotionGraphic";
 import PageVisualBand from "@/components/PageVisualBand";
 
 export const metadata: Metadata = {
@@ -50,14 +52,19 @@ export default function CompositeSkillLab() {
         </div>
       </section>
 
-      <PageVisualBand
-        mediaIds={["stem-lab-wide", "stem-lab-smart-display"]}
-        eyebrow="Lab layout"
-        heading="Inside a multi-zone skill lab"
-        tone="haze"
-      />
+      <DomainBackdrop domain="csl" surface="ivory">
+        <PageVisualBand
+          mediaIds={["csl-hydroponics", "csl-human-services"]}
+          eyebrow="Multi-sector skill domains"
+          heading="Life forms & human services in action"
+          tone="light"
+        />
 
-      <div className="mx-auto max-w-4xl space-y-16 px-4 py-16 sm:px-6">
+        <div className="mx-auto max-w-4xl px-4 pb-6 sm:px-6">
+          <DomainMotionGraphic variant="iot" />
+        </div>
+
+        <div className="mx-auto max-w-4xl space-y-16 px-4 py-16 sm:px-6">
         <section>
           <h2 className="text-2xl sm:text-3xl">What CBSE requires</h2>
           <ul className="mt-5 list-disc space-y-2 pl-5 text-lg">
@@ -130,7 +137,8 @@ export default function CompositeSkillLab() {
             ))}
           </div>
         </section>
-      </div>
+        </div>
+      </DomainBackdrop>
     </>
   );
 }

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import DomainBackdrop from "@/components/DomainBackdrop";
+import DomainMotionGraphic from "@/components/DomainMotionGraphic";
 import PageVisualBand from "@/components/PageVisualBand";
 import { bands } from "@/lib/curriculum";
 
@@ -50,14 +52,19 @@ export default function StemRoboticsLabPage() {
         </div>
       </section>
 
-      <PageVisualBand
-        mediaIds={["robotics-sensor-build", "stem-lab-hero-angle"]}
-        eyebrow="Robotics & sensors"
-        heading="Real circuits inside a full lab setup"
-        tone="haze"
-      />
+      <DomainBackdrop domain="robotics" surface="ivory">
+        <PageVisualBand
+          mediaIds={["iot-weather-station", "acrylic-4wd-lab"]}
+          eyebrow="Robotics & connected systems"
+          heading="Environmental sensing & mobile robot prototyping"
+          tone="light"
+        />
 
-      <div className="mx-auto max-w-4xl space-y-16 px-4 py-16 sm:px-6">
+        <div className="mx-auto max-w-4xl px-4 pb-6 sm:px-6">
+          <DomainMotionGraphic variant="robotics" />
+        </div>
+
+        <div className="mx-auto max-w-4xl space-y-16 px-4 py-16 sm:px-6">
         <section>
           <h2 className="text-2xl sm:text-3xl">What students work with</h2>
           <p className="mt-3 text-lg">
@@ -138,7 +145,8 @@ export default function StemRoboticsLabPage() {
             Book a consultation
           </Link>
         </section>
-      </div>
+        </div>
+      </DomainBackdrop>
     </>
   );
 }

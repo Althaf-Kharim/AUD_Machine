@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { getMediaById } from "@/lib/media";
+import { mediaById, type MediaItem } from "@/lib/media";
 
 type PageVisualBandProps = {
   mediaIds: string[];
@@ -23,7 +23,9 @@ export default function PageVisualBand({
   tone = "light",
 }: PageVisualBandProps) {
   const [failed, setFailed] = useState<Record<string, boolean>>({});
-  const items = mediaIds.map(getMediaById);
+  const items = mediaIds
+    .map((id) => mediaById[id])
+    .filter((item): item is MediaItem => Boolean(item));
   const isDark = tone === "navy";
 
   const wrapperClass =
@@ -129,7 +131,7 @@ export default function PageVisualBand({
                       isDark ? "text-white/75" : "text-ink"
                     }`}
                   >
-                    {item.subtitle}
+                    {item.caption}
                   </p>
                 </figcaption>
               </figure>

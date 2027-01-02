@@ -219,3 +219,196 @@
     animation: none !important;
   }
 }
+
+/* ---------- Step 12: Ivory surface, domain backdrops & vector motion graphics ---------- */
+:root {
+  --color-ivory: #faf9f5;
+}
+
+.bg-ivory {
+  background-color: #faf9f5;
+}
+
+/* Vector motion graphics keyframes (lightweight, 60fps, transform/opacity/dashoffset) */
+@keyframes aud-dash-flow {
+  from {
+    stroke-dashoffset: 48;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes aud-spin-cw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes aud-spin-ccw {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes aud-arm-sweep {
+  0%, 100% {
+    transform: rotate(-18deg);
+  }
+  50% {
+    transform: rotate(16deg);
+  }
+}
+
+@keyframes aud-forearm-sweep {
+  0%, 100% {
+    transform: rotate(22deg);
+  }
+  50% {
+    transform: rotate(-14deg);
+  }
+}
+
+@keyframes aud-pulse-ring {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+@keyframes aud-bar-breathe {
+  0%, 100% {
+    transform: scaleY(0.45);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes aud-node-glow {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+}
+
+@keyframes aud-printhead-x {
+  0%, 100% {
+    transform: translateX(-26px);
+  }
+  50% {
+    transform: translateX(26px);
+  }
+}
+
+@keyframes aud-layer-stack {
+  0%, 100% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes aud-scan-line {
+  0%, 100% {
+    transform: translateY(-18px);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translateY(18px);
+    opacity: 0.95;
+  }
+}
+
+.aud-flow-dash {
+  stroke-dasharray: 8 8;
+  animation: aud-dash-flow 1.8s linear infinite;
+}
+
+.aud-spin-cw {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: aud-spin-cw 12s linear infinite;
+}
+
+.aud-spin-ccw {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: aud-spin-ccw 8s linear infinite;
+}
+
+.aud-arm-primary {
+  transform-origin: 120px 180px;
+  animation: aud-arm-sweep 5s ease-in-out infinite;
+}
+
+.aud-arm-secondary {
+  transform-origin: 120px 108px;
+  animation: aud-forearm-sweep 5s ease-in-out infinite;
+}
+
+.aud-pulse-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: aud-pulse-ring 2.4s ease-out infinite;
+}
+
+.aud-bar {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: aud-bar-breathe 2.6s ease-in-out infinite;
+}
+
+.aud-node-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: aud-node-glow 2.4s ease-in-out infinite;
+}
+
+.aud-printhead {
+  animation: aud-printhead-x 2.8s ease-in-out infinite;
+}
+
+.aud-layer {
+  animation: aud-layer-stack 3.2s ease-in-out infinite;
+}
+
+.aud-scan {
+  animation: aud-scan-line 2.8s ease-in-out infinite;
+}
+
+.aud-paused,
+.aud-paused * {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aud-flow-dash,
+  .aud-spin-cw,
+  .aud-spin-ccw,
+  .aud-arm-primary,
+  .aud-arm-secondary,
+  .aud-pulse-ring,
+  .aud-bar,
+  .aud-node-pulse,
+  .aud-printhead,
+  .aud-layer,
+  .aud-scan {
+    animation: none !important;
+  }
+}

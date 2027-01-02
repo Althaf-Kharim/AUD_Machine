@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import DomainBackdrop from "@/components/DomainBackdrop";
 import PageVisualBand from "@/components/PageVisualBand";
 import ProgramDataStrip from "@/components/ProgramDataStrip";
 import { pillars } from "@/lib/content";
@@ -47,16 +48,17 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <PageVisualBand
-        mediaIds={["stem-lab-hero-angle", "instructor-4wd-bench"]}
-        eyebrow="Who we are"
-        heading="Spaces, equipment & educator prep"
-        tone="haze"
-      />
+      <DomainBackdrop domain="all" surface="ivory">
+        <PageVisualBand
+          mediaIds={["collaborative-blocks-table", "block-city-build"]}
+          eyebrow="Who we are"
+          heading="Collaborative learning, spatial planning & iteration"
+          tone="light"
+        />
 
-      <ProgramDataStrip tone="light" showBreakdown />
+        <ProgramDataStrip tone="light" showBreakdown />
 
-      <div className="mx-auto max-w-4xl space-y-16 px-4 py-16 sm:px-6">
+        <div className="mx-auto max-w-4xl space-y-16 px-4 py-16 sm:px-6">
         <section>
           <h2 className="text-2xl sm:text-3xl">More than kits or coding classes</h2>
           <p className="mt-4 text-lg">
@@ -118,7 +120,8 @@ export default function AboutPage() {
             </Link>
           </div>
         </section>
-      </div>
+        </div>
+      </DomainBackdrop>
     </>
   );
 }

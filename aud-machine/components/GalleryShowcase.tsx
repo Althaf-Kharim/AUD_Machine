@@ -1,10 +1,11 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import {
-  mediaCategories,
-  mediaLibrary,
+  allMedia,
+  galleryCategories,
   optionalClip,
   type MediaCategory,
 } from "@/lib/media";
@@ -16,8 +17,8 @@ export default function GalleryShowcase() {
 
   const visible =
     selected === "All"
-      ? mediaLibrary
-      : mediaLibrary.filter((item) => item.category === selected);
+      ? allMedia
+      : allMedia.filter((item) => item.category === selected);
 
   const close = useCallback(() => setLightboxIdx(null), []);
   const next = useCallback(() => {
@@ -54,7 +55,7 @@ export default function GalleryShowcase() {
             Browse lab spaces, builds &amp; sessions
           </h2>
           <p aria-live="polite" className="mt-1.5 text-sm text-ink/80">
-            Showing {visible.length} of {mediaLibrary.length} visuals
+            Showing {visible.length} of {allMedia.length} visuals
             {selected !== "All" ? ` in ${selected}` : ""}. Click any card to view full screen.
           </p>
         </div>
@@ -64,7 +65,7 @@ export default function GalleryShowcase() {
           aria-label="Filter gallery by zone or activity"
           className="flex flex-wrap gap-2"
         >
-          {mediaCategories.map((cat) => {
+          {galleryCategories.map((cat) => {
             const activeBtn = selected === cat;
             return (
               <button
@@ -143,10 +144,10 @@ export default function GalleryShowcase() {
                     <h3 className="text-lg text-navy group-hover:text-steel">
                       {item.title}
                     </h3>
-                    <p className="mt-1.5 text-sm text-ink">{item.subtitle}</p>
+                    <p className="mt-1.5 text-sm text-ink">{item.caption}</p>
                   </div>
                   <p className="mt-4 text-xs font-semibold text-steel">
-                    Featured on: {item.usedOn}
+                    Assigned to: {item.assignedPage}
                   </p>
                 </div>
               </button>
@@ -210,7 +211,14 @@ export default function GalleryShowcase() {
                 <p className="mt-1 font-heading text-lg font-bold text-white">
                   {active.title}
                 </p>
-                <p className="text-sm text-white/80">{active.subtitle}</p>
+                <p className="text-sm text-white/80">{active.caption}</p>
+                <Link
+                  href={active.assignedHref}
+                  onClick={close}
+                  className="mt-2 inline-block text-xs font-semibold text-lime underline"
+                >
+                  Open assigned page: {active.assignedPage} →
+                </Link>
               </div>
               <div className="flex items-center gap-2">
                 {visible.length > 1 && (

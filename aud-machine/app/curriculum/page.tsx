@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import DomainBackdrop from "@/components/DomainBackdrop";
+import DomainMotionGraphic from "@/components/DomainMotionGraphic";
 import PageVisualBand from "@/components/PageVisualBand";
 import { bands } from "@/lib/curriculum";
 
@@ -34,14 +36,19 @@ export default function CurriculumPage() {
         </div>
       </section>
 
-      <PageVisualBand
-        mediaIds={["block-city-build", "collaborative-blocks-table"]}
-        eyebrow="Hands-on progression"
-        heading="Foundational building before advanced systems"
-        tone="haze"
-      />
+      <DomainBackdrop domain="stem" surface="ivory">
+        <PageVisualBand
+          mediaIds={["early-stem-mechanics", "python-data-station"]}
+          eyebrow="Hands-on progression"
+          heading="From tactile science & mechanics to sensor data analysis"
+          tone="light"
+        />
 
-      <div className="mx-auto max-w-4xl space-y-16 px-4 py-16 sm:px-6">
+        <div className="mx-auto max-w-4xl px-4 pb-6 sm:px-6">
+          <DomainMotionGraphic variant="ai" />
+        </div>
+
+        <div className="mx-auto max-w-4xl space-y-16 px-4 py-16 sm:px-6">
         {bands.map((b) => (
           <section key={b.id} id={b.id} className="scroll-mt-24">
             <h2 className="text-2xl sm:text-3xl">
@@ -81,7 +88,8 @@ export default function CurriculumPage() {
             Book a consultation
           </Link>
         </section>
-      </div>
+        </div>
+      </DomainBackdrop>
     </>
   );
 }

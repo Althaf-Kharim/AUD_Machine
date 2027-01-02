@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import DomainBackdrop from "@/components/DomainBackdrop";
+import DomainMotionGraphic from "@/components/DomainMotionGraphic";
 import PageVisualBand from "@/components/PageVisualBand";
 import { fiveE } from "@/lib/content";
 import { journey } from "@/lib/home";
@@ -41,14 +43,19 @@ export default function HowWeWorkPage() {
         </div>
       </section>
 
-      <PageVisualBand
-        mediaIds={["stem-lab-3d-zone", "collaborative-blocks-table"]}
-        eyebrow="From setup to sessions"
-        heading="Structured spaces for every age group"
-        tone="haze"
-      />
+      <DomainBackdrop domain="iot" surface="ivory">
+        <PageVisualBand
+          mediaIds={["coding-led-breadboard"]}
+          eyebrow="From setup to sessions"
+          heading="Concept-to-code delivery in every lab period"
+          tone="light"
+        />
 
-      <div className="mx-auto max-w-4xl space-y-16 px-4 py-16 sm:px-6">
+        <div className="mx-auto max-w-4xl px-4 pb-6 sm:px-6">
+          <DomainMotionGraphic variant="ecosystem" />
+        </div>
+
+        <div className="mx-auto max-w-4xl space-y-16 px-4 py-16 sm:px-6">
         <section>
           <h2 className="text-2xl sm:text-3xl">Six steps with your school</h2>
           <ol className="mt-8 space-y-4">
@@ -111,7 +118,8 @@ export default function HowWeWorkPage() {
             Book a consultation
           </Link>
         </section>
-      </div>
+        </div>
+      </DomainBackdrop>
     </>
   );
 }
