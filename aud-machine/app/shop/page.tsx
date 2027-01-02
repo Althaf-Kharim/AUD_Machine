@@ -1,41 +1,32 @@
-import type { Metadata } from "next";
-import Link from "next/link";
-import DomainBackdrop from "@/components/DomainBackdrop";
-import ShopStorefront from "@/components/ShopStorefront";
+import { Suspense } from "react";
+import { connection } from "next/server";
+import { getStorefrontCatalogue } from "@/lib/store/queries";
+import StorefrontClient from "@/components/shop/StorefrontClient";
 
-export const metadata: Metadata = {
-  title: "Shop — STEM, Robotics & Lab Hardware Store",
-  description:
-    "AUD Machine hardware and lab supply storefront for microcontrollers, sensors, 4WD robotics chassis, DIY drone kits, 3D printing supplies, and lab consumables.",
-};
+async function LiveStorefront() {
+  await connection();
+  const data = await getStorefrontCatalogue();
+  return (
+    <StorefrontClient
+      configured={data.configured}
+      error={data.error}
+      categories={data.categories}
+      products={data.products}
+      brands={data.brands}
+    />
+  );
+}
 
 export default function ShopPage() {
   return (
-    <>
-      <DomainBackdrop domain="robotics" surface="ivory" className="border-b-2 border-navy/15">
-        <section className="aud-shell py-12">
-          <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-            <div>
-              <span className="inline-block rounded-full border border-navy/15 bg-lime/20 px-3.5 py-1 font-heading text-xs font-bold uppercase tracking-wider text-navy">
-                AUD Machine Hardware Store
-              </span>
-              <h1 className="mt-3 text-3xl sm:text-5xl">
-                Robotics, electronics &amp; lab supplies
-              </h1>
-              <p className="mt-3 max-w-2xl text-base text-ink/90 sm:text-lg">
-                Dedicated hardware procurement wing for schools, tinkering labs,
-                and student makers—built to house our master catalogue of
-                boards, sensors, robot chassis, drone kits, and consumables.
-              </p>
-            </div>
-            <Link href="/" className="btn btn-outline shrink-0 self-start lg:self-auto">
-              ← Back to School Solutions
-            </Link>
-          </div>
-        </section>
-      </DomainBackdrop>
-
-      <ShopStorefront />
-    </>
+    <Suspense
+      fallback={
+        <div className="aud-shell py-14 text-sm text-steel">
+          Loading AUD Machine hardware catalogue…
+        </div>
+      }
+    >
+      <LiveStorefront />
+    </Suspense>
   );
 }
