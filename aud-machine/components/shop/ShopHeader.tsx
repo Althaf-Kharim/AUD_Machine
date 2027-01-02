@@ -21,7 +21,7 @@ export default function ShopHeader({
   const { cartCount, cartSubtotal, quoteCount, compareIds } = useStore();
 
   return (
-    <div className="border-b border-navy/10 bg-ivory/85 backdrop-blur-md">
+    <div className="mt-20 border-b border-navy/10 bg-ivory/85 backdrop-blur-md sm:mt-24">
       <div className="aud-shell flex flex-wrap items-center justify-between gap-3 py-3">
         <div className="flex items-center gap-3">
           <Link
@@ -55,6 +55,12 @@ export default function ShopHeader({
         )}
 
         <div className="order-2 flex items-center gap-2 md:order-3">
+          <Link
+            href="/shop/account"
+            className="ios-pill rounded-full border border-navy/14 bg-cream/65 px-3 py-1.5 text-xs font-medium text-navy hover:bg-haze"
+          >
+            Account
+          </Link>
           <Link
             href="/shop#compare-tray"
             className="ios-pill rounded-full border border-navy/14 bg-cream/65 px-3 py-1.5 text-xs font-medium text-navy hover:bg-haze"
