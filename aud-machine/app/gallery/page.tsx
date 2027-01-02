@@ -15,8 +15,8 @@ export default function GalleryPage() {
   return (
     <>
       <DomainBackdrop domain="all" surface="ivory" className="border-b-2 border-navy/15">
-        <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-          <p className="inline-block rounded-full border-2 border-navy bg-lime px-3.5 py-1 font-heading text-xs font-bold uppercase tracking-wider text-navy">
+        <section className="aud-shell py-16">
+          <p className="inline-block rounded-full border border-navy/15 bg-lime/20 px-3.5 py-1 font-heading text-xs font-bold uppercase tracking-wider text-navy">
             Visual Showcase
           </p>
           <h1 className="mt-4 max-w-3xl text-3xl sm:text-5xl">
@@ -42,7 +42,7 @@ export default function GalleryPage() {
       <GalleryShowcase />
 
       <DomainBackdrop domain="robotics" surface="ivory" className="border-t-2 border-navy/15">
-        <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+        <section className="aud-shell py-16">
           <ScrollReveal>
             <DomainMotionGraphic
               variant="robotics"
@@ -52,7 +52,7 @@ export default function GalleryPage() {
             />
           </ScrollReveal>
 
-          <div className="ios-gloss-card mt-12 rounded-2xl border-2 border-navy p-8 sm:p-12">
+          <div className="ios-gloss-card mt-12 rounded-2xl border border-navy/15 p-8 sm:p-12">
             <h2 className="text-2xl sm:text-3xl">
               Planning a lab for your campus?
             </h2>

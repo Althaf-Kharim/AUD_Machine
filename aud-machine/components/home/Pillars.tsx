@@ -3,7 +3,7 @@ import { pillars } from "@/lib/content";
 export default function Pillars() {
   return (
     <section className="border-t-2 border-navy">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-20 sm:px-6 lg:grid-cols-12">
+      <div className="aud-shell grid gap-10 py-20 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <h2 className="text-3xl sm:text-4xl">
             One partner for the whole lab
@@ -18,7 +18,7 @@ export default function Pillars() {
           {pillars.map((p) => (
             <li
               key={p.title}
-              className="ios-gloss-card rounded-2xl border-2 border-navy p-6"
+              className="ios-gloss-card rounded-2xl border border-navy/15 p-6"
             >
               <h3 className="text-xl sm:text-2xl">{p.title}</h3>
               <p className="mt-2 text-base text-navy/80">{p.text}</p>

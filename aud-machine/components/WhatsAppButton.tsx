@@ -14,13 +14,17 @@ export default function WhatsAppButton() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat on WhatsApp"
-      className="fixed bottom-4 right-4 z-40 inline-flex items-center gap-2 rounded-full border-2 border-navy bg-[#25D366] px-4 py-3 font-semibold text-navy shadow-[3px_3px_0_0_var(--color-navy)] transition hover:-translate-x-px hover:-translate-y-px hover:shadow-[5px_5px_0_0_var(--color-navy)]"
+      className="fixed bottom-5 right-5 z-40 inline-flex shrink-0 items-center gap-2.5 whitespace-nowrap rounded-full border border-white/15 bg-navy px-4 py-2.5 text-sm font-semibold text-white shadow-[0_14px_32px_-12px_rgba(1,25,88,0.45)] transition hover:-translate-y-0.5 hover:bg-steel"
     >
+      <span
+        aria-hidden="true"
+        className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#25a56a]"
+      />
       <svg
         aria-hidden="true"
         viewBox="0 0 24 24"
-        width="22"
-        height="22"
+        width="18"
+        height="18"
         fill="none"
         stroke="currentColor"
         strokeWidth="2"

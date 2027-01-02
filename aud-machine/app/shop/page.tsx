@@ -13,10 +13,10 @@ export default function ShopPage() {
   return (
     <>
       <DomainBackdrop domain="robotics" surface="ivory" className="border-b-2 border-navy/15">
-        <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+        <section className="aud-shell py-12">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <div>
-              <span className="inline-block rounded-full border-2 border-navy bg-lime px-3.5 py-1 font-heading text-xs font-bold uppercase tracking-wider text-navy">
+              <span className="inline-block rounded-full border border-navy/15 bg-lime/20 px-3.5 py-1 font-heading text-xs font-bold uppercase tracking-wider text-navy">
                 AUD Machine Hardware Store
               </span>
               <h1 className="mt-3 text-3xl sm:text-5xl">

@@ -4,7 +4,7 @@ import { fiveE } from "@/lib/content";
 export default function Method() {
   return (
     <section>
-      <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
+      <div className="aud-shell py-20">
         <h2 className="text-3xl sm:text-4xl">How every lesson works</h2>
         <p className="mt-4 max-w-2xl text-lg">
           We teach with the 5E framework, so students discover ideas first and
@@ -19,10 +19,10 @@ export default function Method() {
           />
           {fiveE.map((step, i) => (
             <li key={step.name} className="relative pl-16 md:pl-0 md:pt-16">
-              <span className="absolute left-0 top-0 z-10 flex h-14 w-14 items-center justify-center rounded-full border-2 border-navy bg-cream font-heading text-xl md:h-14 md:w-14">
+              <span className="absolute left-0 top-0 z-10 flex h-14 w-14 items-center justify-center rounded-full border border-navy/20 bg-cream font-heading text-xl text-navy shadow-sm md:h-14 md:w-14">
                 {i + 1}
               </span>
-              <div className="ios-gloss-card h-full rounded-2xl border-2 border-navy/15 p-4">
+              <div className="ios-gloss-card h-full rounded-2xl border border-navy/12 p-4">
                 <h3 className="text-xl">{step.name}</h3>
                 <p className="mt-2 text-navy/80">{step.text}</p>
               </div>

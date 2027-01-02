@@ -38,7 +38,7 @@ export default function TeacherTrainingPage() {
   return (
     <>
       <section className="bg-haze">
-        <div className="mx-auto max-w-4xl px-4 py-16 sm:px-6">
+        <div className="aud-shell py-16">
           <h1 className="text-3xl sm:text-5xl">Teacher training</h1>
           <p className="mt-5 max-w-2xl text-lg">
             A lab succeeds when teachers feel comfortable running it. Our
@@ -64,7 +64,7 @@ export default function TeacherTrainingPage() {
           tone="light"
         />
 
-        <div className="mx-auto max-w-4xl space-y-16 px-4 py-16 sm:px-6">
+        <div className="aud-shell space-y-16 py-16">
         <section>
           <h2 className="text-2xl sm:text-3xl">Flexible training formats</h2>
           <p className="mt-3 text-lg">
@@ -76,7 +76,7 @@ export default function TeacherTrainingPage() {
             {formats.map((format) => (
               <li
                 key={format.title}
-                className="rounded-xl border-2 border-navy/15 bg-white p-6"
+                className="ios-gloss-card rounded-2xl border border-navy/12 bg-white p-6"
               >
                 <h3 className="text-xl">{format.title}</h3>
                 <p className="mt-2">{format.text}</p>
@@ -109,7 +109,7 @@ export default function TeacherTrainingPage() {
             {fiveE.map((step) => (
               <span
                 key={step.name}
-                className="rounded-lg border-2 border-navy/20 bg-haze px-4 py-2 font-heading font-bold text-navy"
+                className="rounded-full border border-navy/15 bg-haze/80 px-4 py-2 font-heading text-sm font-bold text-navy"
               >
                 {step.name}
               </span>

@@ -33,7 +33,7 @@ export default function MakerspaceLabPage() {
   return (
     <>
       <section className="bg-haze">
-        <div className="mx-auto max-w-4xl px-4 py-16 sm:px-6">
+        <div className="aud-shell py-16">
           <h1 className="text-3xl sm:text-5xl">Makerspace Lab</h1>
           <p className="mt-5 max-w-2xl text-lg">
             An open workshop for designing, building and testing ideas with
@@ -59,11 +59,11 @@ export default function MakerspaceLabPage() {
           tone="light"
         />
 
-        <div className="mx-auto max-w-4xl px-4 pb-6 sm:px-6">
+        <div className="aud-shell pb-6">
           <DomainMotionGraphic variant="atl" />
         </div>
 
-        <div className="mx-auto max-w-4xl space-y-16 px-4 py-16 sm:px-6">
+        <div className="aud-shell space-y-16 py-16">
         <section>
           <h2 className="text-2xl sm:text-3xl">Inside a makerspace</h2>
           <p className="mt-3 text-lg">
@@ -74,7 +74,7 @@ export default function MakerspaceLabPage() {
             {zones.map((zone) => (
               <li
                 key={zone.title}
-                className="rounded-xl border-2 border-navy/15 bg-white p-6"
+                className="rounded-xl border border-navy/12 bg-white p-6"
               >
                 <h3 className="text-xl">{zone.title}</h3>
                 <p className="mt-2">{zone.text}</p>
@@ -83,7 +83,7 @@ export default function MakerspaceLabPage() {
           </ul>
         </section>
 
-        <section className="rounded-xl border-2 border-navy bg-haze p-6 sm:p-8">
+        <section className="rounded-2xl border border-navy/15 bg-haze/70 p-6 sm:p-8">
           <h2 className="text-xl sm:text-2xl">
             Converting a makerspace into a Composite Skill Lab
           </h2>

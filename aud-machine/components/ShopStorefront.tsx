@@ -133,9 +133,9 @@ export default function ShopStorefront() {
   });
 
   return (
-    <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+    <section className="aud-shell py-12">
       {/* Robocraze-inspired Hardware Store Top Utility Bar */}
-      <div className="ios-glass-panel rounded-2xl border-2 border-navy p-4 sm:p-6">
+      <div className="ios-glass-panel rounded-2xl border border-navy/12 p-4 sm:p-6">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="relative flex-1">
             <label htmlFor="aud-shop-search" className="sr-only">
@@ -147,7 +147,7 @@ export default function ShopStorefront() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search boards, sensors, 4WD chassis, drone kits, 3D filaments, tools..."
-              className="w-full rounded-xl border-2 border-navy/25 bg-white px-4 py-3 text-sm text-navy placeholder:text-ink/50 focus:border-navy focus:outline-none"
+              className="w-full rounded-xl border border-navy/20 bg-white px-4 py-3 text-sm text-navy placeholder:text-ink/50 focus:border-navy focus:outline-none"
             />
           </div>
 
@@ -175,10 +175,10 @@ export default function ShopStorefront() {
                 type="button"
                 aria-pressed={selected}
                 onClick={() => setActiveCategory(cat)}
-                className={`ios-pill rounded-full border-2 px-3.5 py-1.5 text-xs font-semibold sm:text-sm ${
+                className={`ios-pill shrink-0 whitespace-nowrap rounded-full border px-3.5 py-1.5 text-xs font-semibold sm:text-sm ${
                   selected
-                    ? "border-navy bg-lime text-navy shadow-sm"
-                    : "border-navy/20 bg-white text-navy hover:border-navy hover:bg-haze"
+                    ? "border-navy/25 bg-lime/25 text-navy"
+                    : "border-navy/15 bg-white text-navy hover:border-navy/30 hover:bg-haze"
                 }`}
               >
                 {cat}
@@ -189,7 +189,7 @@ export default function ShopStorefront() {
       </div>
 
       {/* Status notice for upcoming master catalogue */}
-      <div className="mt-6 flex flex-col items-start justify-between gap-4 rounded-2xl border-2 border-navy bg-navy px-5 py-4 text-white sm:flex-row sm:items-center">
+      <div className="mt-6 flex flex-col items-start justify-between gap-4 rounded-2xl border border-navy/15 bg-navy px-5 py-4 text-white sm:flex-row sm:items-center">
         <div>
           <p className="font-heading text-xs font-bold uppercase tracking-widest text-lime">
             AUD Machine Hardware Store · Master Catalogue Integration
@@ -207,7 +207,7 @@ export default function ShopStorefront() {
 
       {/* Product / Department Grid */}
       {filtered.length === 0 ? (
-        <div className="mt-10 rounded-2xl border-2 border-navy/20 bg-ivory p-10 text-center">
+        <div className="mt-10 rounded-2xl border border-navy/15 bg-ivory p-10 text-center">
           <p className="font-heading text-lg font-bold text-navy">
             No matching hardware categories found
           </p>
@@ -231,7 +231,7 @@ export default function ShopStorefront() {
             const added = shortlist.includes(item.name);
             return (
               <li key={item.id}>
-                <article className="ios-gloss-card flex h-full flex-col rounded-2xl border-2 border-navy">
+                <article className="ios-gloss-card flex h-full flex-col rounded-2xl border border-navy/15">
                   <div className="relative aspect-[4/3] w-full overflow-hidden border-b-2 border-navy bg-haze">
                     <Image
                       src={item.imageSrc}
@@ -298,7 +298,7 @@ export default function ShopStorefront() {
 
       {/* Selected shortlist summary bar */}
       {shortlist.length > 0 && (
-        <div className="stage-fade-in mt-10 flex flex-col justify-between gap-4 rounded-2xl border-2 border-navy bg-ivory p-5 sm:flex-row sm:items-center">
+        <div className="stage-fade-in mt-10 flex flex-col justify-between gap-4 rounded-2xl border border-navy/15 bg-ivory p-5 sm:flex-row sm:items-center">
           <div>
             <p className="font-heading text-sm font-bold text-navy">
               Selected for institutional quotation ({shortlist.length}):

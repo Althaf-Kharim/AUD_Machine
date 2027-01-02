@@ -44,7 +44,7 @@ export default function GalleryShowcase() {
   const active = lightboxIdx !== null ? visible[lightboxIdx] : null;
 
   return (
-    <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
+    <section className="aud-shell py-16">
       {/* Domain filter pills */}
       <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
         <div>
@@ -77,7 +77,7 @@ export default function GalleryShowcase() {
                   setSelected(cat);
                   setLightboxIdx(null);
                 }}
-                className={`ios-pill rounded-full border-2 px-3.5 py-1.5 text-sm font-semibold ${
+                className={`ios-pill shrink-0 whitespace-nowrap rounded-full border px-3.5 py-1.5 text-sm font-semibold ${
                   activeBtn
                     ? "border-navy bg-navy text-white shadow-sm"
                     : "border-navy/20 bg-white text-navy hover:border-navy hover:bg-haze"
@@ -101,7 +101,7 @@ export default function GalleryShowcase() {
               <button
                 type="button"
                 onClick={() => setLightboxIdx(idx)}
-                className="ios-gloss-card group flex h-full w-full flex-col rounded-2xl border-2 border-navy text-left"
+                className="ios-gloss-card group flex h-full w-full flex-col rounded-2xl border border-navy/15 text-left"
               >
                 <div
                   className={`relative w-full overflow-hidden bg-haze ${
@@ -159,7 +159,7 @@ export default function GalleryShowcase() {
 
       {/* Optional muted clip slot */}
       {optionalClip.enabled && (
-        <div className="mt-14 grid items-center gap-8 rounded-2xl border-2 border-navy bg-navy p-6 text-white sm:p-10 md:grid-cols-[260px_1fr]">
+        <div className="mt-14 grid items-center gap-8 rounded-2xl border border-navy/15 bg-navy p-6 text-white sm:p-10 md:grid-cols-[260px_1fr]">
           <div className="mx-auto aspect-[9/16] w-full max-w-[260px] overflow-hidden rounded-xl border-2 border-lime bg-black">
             <video
               src={optionalClip.src}

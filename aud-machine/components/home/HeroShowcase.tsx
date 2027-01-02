@@ -54,7 +54,7 @@ export default function HeroShowcase({
 
   return (
     <div
-      className="relative overflow-hidden rounded-xl border-2 border-navy bg-navy shadow-[6px_6px_0_0_var(--color-navy)]"
+      className="relative overflow-hidden rounded-2xl border border-navy/15 bg-navy shadow-[0_18px_40px_-20px_rgba(1,25,88,0.22)]"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       role="region"
@@ -179,7 +179,7 @@ export default function HeroShowcase({
             type="button"
             onClick={goPrev}
             aria-label="Previous slide"
-            className="flex h-8 w-8 items-center justify-center rounded-md border-2 border-navy/25 text-navy transition hover:border-navy hover:bg-haze"
+            className="flex h-8 w-8 items-center justify-center rounded-md border border-navy/15 text-navy transition hover:border-navy/40 hover:bg-haze"
           >
             <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M12.5 5l-5 5 5 5" />
@@ -190,7 +190,7 @@ export default function HeroShowcase({
             onClick={() => setPaused((p) => !p)}
             aria-label={paused ? "Play slideshow" : "Pause slideshow"}
             aria-pressed={paused}
-            className="flex h-8 w-8 items-center justify-center rounded-md border-2 border-navy/25 text-navy transition hover:border-navy hover:bg-haze"
+            className="flex h-8 w-8 items-center justify-center rounded-md border border-navy/15 text-navy transition hover:border-navy/40 hover:bg-haze"
           >
             {paused ? (
               <svg viewBox="0 0 20 20" width="14" height="14" fill="currentColor">
@@ -207,7 +207,7 @@ export default function HeroShowcase({
             type="button"
             onClick={goNext}
             aria-label="Next slide"
-            className="flex h-8 w-8 items-center justify-center rounded-md border-2 border-navy/25 text-navy transition hover:border-navy hover:bg-haze"
+            className="flex h-8 w-8 items-center justify-center rounded-md border border-navy/15 text-navy transition hover:border-navy/40 hover:bg-haze"
           >
             <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M7.5 5l5 5-5 5" />

@@ -27,8 +27,8 @@ export default function CurriculumPage() {
   return (
     <>
       <DomainBackdrop domain="stem" surface="ivory" className="border-b-2 border-navy/15">
-        <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-          <p className="inline-block rounded-full border-2 border-navy bg-lime px-3.5 py-1 font-heading text-xs font-bold uppercase tracking-wider text-navy">
+        <section className="aud-shell py-16">
+          <p className="inline-block rounded-full border border-navy/15 bg-lime/20 px-3.5 py-1 font-heading text-xs font-bold uppercase tracking-wider text-navy">
             Grades 1 – 10 Pathway
           </p>
           <h1 className="mt-4 max-w-3xl text-3xl sm:text-5xl">
@@ -56,7 +56,7 @@ export default function CurriculumPage() {
 
       {/* Grade-band Cover Cards (Overview & competencies only — full chapter syllabus shared on consultation) */}
       <DomainBackdrop domain="all" surface="ivory" className="border-y-2 border-navy/15">
-        <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+        <section className="aud-shell py-20">
           <div className="max-w-3xl">
             <p className="font-heading text-xs font-bold uppercase tracking-widest text-steel">
               Grade-band covers
@@ -76,10 +76,10 @@ export default function CurriculumPage() {
               <ScrollReveal key={band.id} delayMs={idx * 60}>
                 <article
                   id={band.id}
-                  className="ios-gloss-card grid overflow-hidden rounded-2xl border-2 border-navy lg:grid-cols-12"
+                  className="ios-gloss-card grid overflow-hidden rounded-2xl border border-navy/15 lg:grid-cols-12"
                 >
                   {/* Visual Cover Side */}
-                  <div className="relative aspect-[4/3] w-full overflow-hidden border-b-2 border-navy bg-haze lg:col-span-5 lg:aspect-auto lg:min-h-[300px] lg:border-b-0 lg:border-r-2">
+                  <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-navy/10 bg-haze lg:col-span-5 lg:aspect-auto lg:min-h-[300px] lg:border-b-0 lg:border-r">
                     <Image
                       src={band.imageSrc}
                       alt={band.imageAlt}
@@ -154,7 +154,7 @@ export default function CurriculumPage() {
       </DomainBackdrop>
 
       {/* Motion illustration + Syllabus Request Gate */}
-      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+      <section className="aud-shell py-16">
         <div className="grid items-center gap-8 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <DomainMotionGraphic
@@ -165,7 +165,7 @@ export default function CurriculumPage() {
             />
           </div>
 
-          <div className="ios-gloss-card rounded-2xl border-2 border-navy p-8 sm:p-10 lg:col-span-6">
+          <div className="ios-gloss-card rounded-2xl border border-navy/15 p-8 sm:p-10 lg:col-span-6">
             <p className="font-heading text-xs font-bold uppercase tracking-widest text-steel">
               For principals &amp; academic coordinators
             </p>

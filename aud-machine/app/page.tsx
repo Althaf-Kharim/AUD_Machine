@@ -35,7 +35,7 @@ export default function Home() {
       </DomainBackdrop>
 
       <section className="border-t-2 border-navy/15 bg-white">
-        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
+        <div className="aud-shell py-14">
           <ScrollReveal variant="scale">
             <DomainMotionGraphic variant="ecosystem" />
           </ScrollReveal>

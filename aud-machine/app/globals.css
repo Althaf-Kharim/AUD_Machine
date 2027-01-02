@@ -41,7 +41,7 @@
     font-family: var(--font-heading);
     font-weight: 700;
     letter-spacing: -0.025em;
-    line-height: 1.16;
+    line-height: 1.15;
   }
 
   .bg-navy :is(h1, h2, h3, h4) {
@@ -49,7 +49,7 @@
   }
 
   :focus-visible {
-    outline: 3px solid var(--color-lime);
+    outline: 2px solid var(--color-steel);
     outline-offset: 2px;
   }
 }
@@ -58,40 +58,47 @@
   background-color: #faf9f5;
 }
 
-/* ---------- iOS-Style Glossy Surfaces & Tactile Micro-Interactions ---------- */
+/* ---------- Fluid Widescreen Shell (Eliminates cramped left/right gaps at 100% zoom) ---------- */
+.aud-shell {
+  width: 100%;
+  max-width: 1600px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 3.5vw, 3.75rem);
+}
+
+/* ---------- Calm Apple-Inspired Glass Surfaces (Low saturation, soft hairlines) ---------- */
 .ios-glass-nav {
-  background: rgba(255, 255, 255, 0.84);
-  backdrop-filter: saturate(185%) blur(20px);
-  -webkit-backdrop-filter: saturate(185%) blur(20px);
-  box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.9),
-    0 8px 30px -12px rgba(1, 25, 88, 0.12);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: saturate(140%) blur(20px);
+  -webkit-backdrop-filter: saturate(140%) blur(20px);
+  box-shadow: 0 1px 0 0 rgba(1, 25, 88, 0.06), 0 8px 28px -18px rgba(1, 25, 88, 0.12);
+}
+
+.nav-dock {
+  background: rgba(250, 249, 245, 0.86);
+  border: 1px solid rgba(1, 25, 88, 0.09);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
 }
 
 .ios-glass-panel {
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.95) 0%,
-    rgba(250, 249, 245, 0.88) 100%
-  );
-  backdrop-filter: saturate(170%) blur(18px);
-  -webkit-backdrop-filter: saturate(170%) blur(18px);
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: saturate(140%) blur(20px);
+  -webkit-backdrop-filter: saturate(140%) blur(20px);
   box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.95),
-    0 18px 44px -14px rgba(1, 25, 88, 0.14);
+    0 0 0 1px rgba(1, 25, 88, 0.08),
+    0 20px 44px -18px rgba(1, 25, 88, 0.14);
 }
 
 .ios-gloss-card {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(180deg, #ffffff 0%, #fcfcfa 100%);
-  box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.95),
-    0 10px 28px -10px rgba(1, 25, 88, 0.08);
+  background: #ffffff;
+  border-color: rgba(1, 25, 88, 0.12);
+  box-shadow: 0 6px 24px -14px rgba(1, 25, 88, 0.08);
   transition:
-    transform 0.42s cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 0.42s cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 0.3s ease;
+    transform 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.28s ease;
 }
 
 .ios-gloss-card::after {
@@ -100,22 +107,20 @@
   inset: 0;
   pointer-events: none;
   background: linear-gradient(
-    120deg,
-    rgba(255, 255, 255, 0) 25%,
-    rgba(255, 255, 255, 0.55) 50%,
-    rgba(176, 213, 3, 0.08) 65%,
-    rgba(255, 255, 255, 0) 80%
+    115deg,
+    rgba(255, 255, 255, 0) 28%,
+    rgba(255, 255, 255, 0.42) 50%,
+    rgba(234, 241, 248, 0.2) 64%,
+    rgba(255, 255, 255, 0) 78%
   );
   transform: translateX(-120%);
-  transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.72s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .ios-gloss-card:hover {
-  transform: translateY(-4px);
-  box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 1),
-    0 20px 40px -14px rgba(1, 25, 88, 0.16),
-    0 0 0 1px rgba(176, 213, 3, 0.45);
+  transform: translateY(-3px);
+  border-color: rgba(49, 91, 145, 0.32);
+  box-shadow: 0 16px 34px -16px rgba(1, 25, 88, 0.14);
 }
 
 .ios-gloss-card:hover::after {
@@ -123,101 +128,94 @@
 }
 
 .ios-gloss-card:active {
-  transform: translateY(-1px) scale(0.99);
+  transform: translateY(-1px) scale(0.995);
 }
 
 .ios-pill {
+  white-space: nowrap;
   transition:
-    transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
-    background-color 0.25s ease,
-    border-color 0.25s ease,
-    box-shadow 0.28s ease;
-}
-
-.ios-pill:hover {
-  transform: translateY(-1px);
+    transform 0.26s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    color 0.22s ease,
+    box-shadow 0.24s ease;
 }
 
 .ios-pill:active {
-  transform: scale(0.96);
+  transform: scale(0.97);
 }
 
-/* ---------- Buttons ---------- */
+/* ---------- Buttons: Always Single-Line, Matte & Un-Saturated ---------- */
 .btn {
   position: relative;
-  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  border-radius: 0.75rem;
-  border-width: 2px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  border-radius: 0.7rem;
+  border-width: 1.5px;
+  border-style: solid;
   font-family: var(--font-heading);
   font-weight: 600;
-  padding: 0.85rem 1.5rem;
-  line-height: 1.2;
+  font-size: 0.9375rem;
+  padding: 0.78rem 1.45rem;
+  line-height: 1.15;
   transition:
-    transform 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
     background-color 0.22s ease,
     border-color 0.22s ease,
     color 0.22s ease,
-    box-shadow 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .btn:hover {
-  transform: translateY(-2px);
+  transform: translateY(-1.5px);
 }
 
 .btn:active {
-  transform: translateY(0) scale(0.97);
+  transform: translateY(0) scale(0.98);
 }
 
 .btn-primary {
-  background: linear-gradient(180deg, #05226e 0%, #011958 100%);
+  background-color: var(--color-navy);
   border-color: var(--color-navy);
   color: #ffffff;
-  box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.22),
-    0 10px 22px -8px rgba(1, 25, 88, 0.45);
+  box-shadow: 0 6px 18px -10px rgba(1, 25, 88, 0.35);
 }
 
 .btn-primary:hover {
-  background: linear-gradient(180deg, #3a68a3 0%, #315b91 100%);
+  background-color: var(--color-steel);
   border-color: var(--color-steel);
-  box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.32),
-    0 14px 28px -8px rgba(49, 91, 145, 0.45);
+  box-shadow: 0 10px 22px -10px rgba(49, 91, 145, 0.32);
 }
 
 .btn-outline {
-  background: rgba(255, 255, 255, 0.9);
-  border-color: var(--color-navy);
+  background-color: #ffffff;
+  border-color: rgba(1, 25, 88, 0.26);
   color: var(--color-navy);
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
 }
 
 .btn-outline:hover {
   background-color: var(--color-haze);
-  box-shadow: 0 8px 20px -8px rgba(1, 25, 88, 0.2);
+  border-color: var(--color-navy);
 }
 
 .btn-lime-on-dark {
-  background: linear-gradient(180deg, #bee309 0%, #b0d503 100%);
+  background-color: var(--color-lime);
   border-color: var(--color-lime);
   color: var(--color-navy);
-  box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.55),
-    0 10px 24px -8px rgba(176, 213, 3, 0.45);
 }
 
 .btn-lime-on-dark:hover {
-  background: #ffffff;
+  background-color: #ffffff;
   border-color: #ffffff;
 }
 
 .btn-outline-light {
   background-color: rgba(255, 255, 255, 0.06);
-  border-color: rgba(255, 255, 255, 0.75);
+  border-color: rgba(255, 255, 255, 0.45);
   color: #ffffff;
 }
 
@@ -227,71 +225,70 @@
   background-color: rgba(176, 213, 3, 0.08);
 }
 
+/* Soft translucent lime pill for Shop Now — distinct without screaming neon */
 .ios-shop-btn {
-  position: relative;
-  overflow: hidden;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.45rem;
+  white-space: nowrap;
+  flex-shrink: 0;
   border-radius: 9999px;
-  border: 2px solid var(--color-navy);
-  background: linear-gradient(180deg, #c1e60b 0%, #b0d503 100%);
+  border: 1px solid rgba(1, 25, 88, 0.16);
+  background-color: rgba(176, 213, 3, 0.16);
   color: var(--color-navy);
   font-family: var(--font-heading);
-  font-weight: 700;
-  box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.65),
-    0 6px 16px -6px rgba(1, 25, 88, 0.28);
+  font-weight: 600;
+  line-height: 1.15;
   transition:
-    transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 0.3s ease,
-    background 0.25s ease;
+    transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    box-shadow 0.26s ease;
 }
 
 .ios-shop-btn:hover {
-  transform: translateY(-1.5px);
-  background: linear-gradient(180deg, #ccef16 0%, #b8de04 100%);
-  box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.8),
-    0 10px 22px -6px rgba(1, 25, 88, 0.35);
+  transform: translateY(-1px);
+  background-color: rgba(176, 213, 3, 0.3);
+  border-color: rgba(1, 25, 88, 0.28);
+  box-shadow: 0 6px 16px -10px rgba(1, 25, 88, 0.2);
 }
 
 .ios-shop-btn:active {
-  transform: scale(0.96);
+  transform: scale(0.97);
 }
 
 .photo-placeholder {
   background-color: var(--color-haze);
   background-image:
-    linear-gradient(to right, rgba(49, 91, 145, 0.14) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(49, 91, 145, 0.14) 1px, transparent 1px);
-  background-size: 28px 28px;
+    linear-gradient(to right, rgba(49, 91, 145, 0.1) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(49, 91, 145, 0.1) 1px, transparent 1px);
+  background-size: 32px 32px;
 }
 
-/* ---------- Fluid iOS Scroll Reveals ---------- */
+/* ---------- Fluid Scroll Reveals ---------- */
 .reveal {
   opacity: 0;
   transition:
-    opacity 0.78s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.78s cubic-bezier(0.16, 1, 0.3, 1),
-    filter 0.78s cubic-bezier(0.16, 1, 0.3, 1);
+    opacity 0.72s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.72s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: opacity, transform;
 }
 
 .reveal-up {
-  transform: translate3d(0, 26px, 0) scale(0.985);
+  transform: translate3d(0, 22px, 0) scale(0.99);
 }
 
 .reveal-left {
-  transform: translate3d(-26px, 0, 0);
+  transform: translate3d(-22px, 0, 0);
 }
 
 .reveal-right {
-  transform: translate3d(26px, 0, 0);
+  transform: translate3d(22px, 0, 0);
 }
 
 .reveal-scale {
-  transform: scale(0.96);
+  transform: scale(0.97);
 }
 
 .reveal-in {
@@ -305,13 +302,13 @@
     transform: scale(1) translate3d(0, 0, 0);
   }
   to {
-    transform: scale(1.07) translate3d(-1%, -1%, 0);
+    transform: scale(1.06) translate3d(-1%, -1%, 0);
   }
 }
 
 @keyframes kb-zoom-out {
   from {
-    transform: scale(1.07) translate3d(1%, 0, 0);
+    transform: scale(1.06) translate3d(1%, 0, 0);
   }
   to {
     transform: scale(1) translate3d(0, 0, 0);
@@ -320,19 +317,19 @@
 
 @keyframes kb-pan-right {
   from {
-    transform: scale(1.05) translate3d(-2%, 0, 0);
+    transform: scale(1.04) translate3d(-2%, 0, 0);
   }
   to {
-    transform: scale(1.05) translate3d(2%, -1%, 0);
+    transform: scale(1.04) translate3d(2%, -1%, 0);
   }
 }
 
 @keyframes kb-pan-left {
   from {
-    transform: scale(1.05) translate3d(2%, 0, 0);
+    transform: scale(1.04) translate3d(2%, 0, 0);
   }
   to {
-    transform: scale(1.05) translate3d(-2%, -1%, 0);
+    transform: scale(1.04) translate3d(-2%, -1%, 0);
   }
 }
 
@@ -370,7 +367,7 @@
 @keyframes stage-fade {
   from {
     opacity: 0;
-    transform: translate3d(0, 12px, 0) scale(0.99);
+    transform: translate3d(0, 10px, 0) scale(0.99);
   }
   to {
     opacity: 1;
@@ -379,42 +376,42 @@
 }
 
 .stage-fade-in {
-  animation: stage-fade 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: stage-fade 0.36s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 /* Custom range slider for DifferenceShowcase */
 .aud-range {
   -webkit-appearance: none;
   appearance: none;
-  height: 8px;
+  height: 6px;
   border-radius: 9999px;
-  background: var(--color-navy);
+  background: rgba(1, 25, 88, 0.18);
   cursor: pointer;
 }
 
 .aud-range::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  height: 22px;
-  width: 22px;
+  height: 20px;
+  width: 20px;
   border-radius: 9999px;
-  background: var(--color-lime);
-  border: 2px solid var(--color-navy);
-  box-shadow: 0 3px 8px rgba(1, 25, 88, 0.25);
+  background: var(--color-navy);
+  border: 2px solid var(--color-lime);
+  box-shadow: 0 2px 6px rgba(1, 25, 88, 0.22);
   transition: transform 0.2s ease;
 }
 
 .aud-range::-webkit-slider-thumb:hover {
-  transform: scale(1.12);
+  transform: scale(1.1);
 }
 
 .aud-range::-moz-range-thumb {
-  height: 22px;
-  width: 22px;
+  height: 20px;
+  width: 20px;
   border-radius: 9999px;
-  background: var(--color-lime);
-  border: 2px solid var(--color-navy);
-  box-shadow: 0 3px 8px rgba(1, 25, 88, 0.25);
+  background: var(--color-navy);
+  border: 2px solid var(--color-lime);
+  box-shadow: 0 2px 6px rgba(1, 25, 88, 0.22);
 }
 
 /* ---------- Vector Motion Graphics Keyframes ---------- */
@@ -468,10 +465,10 @@
 @keyframes aud-pulse-ring {
   0% {
     transform: scale(0.7);
-    opacity: 0.9;
+    opacity: 0.75;
   }
   100% {
-    transform: scale(1.65);
+    transform: scale(1.6);
     opacity: 0;
   }
 }
@@ -489,12 +486,12 @@
 @keyframes aud-node-glow {
   0%,
   100% {
-    opacity: 0.3;
-    transform: scale(0.92);
+    opacity: 0.35;
+    transform: scale(0.94);
   }
   50% {
-    opacity: 1;
-    transform: scale(1.18);
+    opacity: 0.95;
+    transform: scale(1.14);
   }
 }
 
@@ -511,10 +508,10 @@
 @keyframes aud-layer-stack {
   0%,
   100% {
-    opacity: 0.2;
+    opacity: 0.25;
   }
   50% {
-    opacity: 1;
+    opacity: 0.95;
   }
 }
 
@@ -526,7 +523,7 @@
   }
   50% {
     transform: translateY(18px);
-    opacity: 0.95;
+    opacity: 0.9;
   }
 }
 

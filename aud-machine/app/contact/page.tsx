@@ -18,7 +18,7 @@ export default function ContactPage() {
   const emailReady = !isPlaceholder(email);
 
   return (
-    <div className="mx-auto grid max-w-6xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-5">
+    <div className="aud-shell grid gap-12 py-16 lg:grid-cols-5">
       <div className="lg:col-span-2">
         <h1 className="text-3xl sm:text-4xl">Book a consultation</h1>
         <p className="mt-4 text-lg">

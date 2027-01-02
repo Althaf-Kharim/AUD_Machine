@@ -45,7 +45,7 @@ export default function ProjectsPage() {
   return (
     <>
       <DomainBackdrop domain="ai" surface="ivory" className="border-b-2 border-navy/15">
-        <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+        <section className="aud-shell py-16">
           <p className="font-heading text-xs font-bold uppercase tracking-widest text-steel">
             Hands-on engineering tracks
           </p>
@@ -76,12 +76,12 @@ export default function ProjectsPage() {
       />
 
       <DomainBackdrop domain="robotics" surface="ivory" className="border-y-2 border-navy/15">
-        <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+        <section className="aud-shell py-16">
           <div className="grid gap-6 md:grid-cols-2">
             {domainTracks.map((track, idx) => (
               <ScrollReveal key={track.title} delayMs={idx * 70}>
-                <div className="ios-gloss-card h-full rounded-2xl border-2 border-navy p-6 sm:p-8">
-                  <span className="inline-block rounded-full bg-lime px-3 py-1 font-heading text-xs font-bold uppercase tracking-wider text-navy">
+                <div className="ios-gloss-card h-full rounded-2xl border border-navy/15 p-6 sm:p-8">
+                  <span className="inline-block rounded-full border border-navy/15 bg-lime/20 px-3 py-1 font-heading text-xs font-bold uppercase tracking-wider text-navy">
                     {track.tag}
                   </span>
                   <h2 className="mt-4 text-2xl">{track.title}</h2>

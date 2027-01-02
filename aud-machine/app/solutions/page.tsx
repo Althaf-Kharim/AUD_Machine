@@ -46,7 +46,7 @@ export default function SolutionsPage() {
   return (
     <>
       <section className="bg-haze">
-        <div className="mx-auto max-w-5xl px-4 py-16 sm:px-6">
+        <div className="aud-shell py-16">
           <h1 className="text-3xl sm:text-5xl">Lab solutions for schools</h1>
           <p className="mt-5 max-w-2xl text-lg">
             Choose a single lab or combine spaces across grades. Every setup can
@@ -64,14 +64,14 @@ export default function SolutionsPage() {
         </div>
       </section>
 
-      <div className="mx-auto max-w-5xl space-y-16 px-4 py-16 sm:px-6">
+      <div className="aud-shell space-y-16 py-16">
         <section>
           <ul className="grid gap-6 md:grid-cols-2">
             {labs.map((lab) => (
               <li key={lab.href}>
                 <Link
                   href={lab.href}
-                  className={`flex h-full min-h-56 flex-col justify-between rounded-xl border-2 border-navy p-7 transition hover:border-steel ${tones[lab.tone]}`}
+                  className={`ios-gloss-card flex h-full min-h-56 flex-col justify-between rounded-2xl border border-navy/15 p-7 ${tones[lab.tone]}`}
                 >
                   <div>
                     <h2 className="text-2xl">{lab.title}</h2>
@@ -93,7 +93,7 @@ export default function SolutionsPage() {
             Setup can be done in phases or as a complete package.
           </p>
           <div className="mt-6 overflow-x-auto">
-            <table className="w-full min-w-[640px] border-2 border-navy text-left">
+            <table className="w-full min-w-[640px] border border-navy/20 text-left">
               <thead className="bg-navy text-cream">
                 <tr>
                   <th className="p-3">Lab</th>

@@ -44,7 +44,7 @@ export default function ProgramDataStrip({
 
   return (
     <section className={wrapperClass}>
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
+      <div className="aud-shell py-16">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-2xl">
             <p
@@ -77,10 +77,10 @@ export default function ProgramDataStrip({
           {cards.map((c) => (
             <div
               key={c.label}
-              className={`rounded-xl border-2 p-5 ${
+              className={`rounded-xl border p-5 ${
                 isDark
-                  ? "border-white/20 bg-white/5"
-                  : "border-navy bg-white"
+                  ? "border-white/15 bg-white/5"
+                  : "border-navy/12 bg-white"
               }`}
             >
               <dt
@@ -112,8 +112,8 @@ export default function ProgramDataStrip({
           <div className="mt-12 grid gap-8 lg:grid-cols-2">
             {/* Projects by grade band bar chart */}
             <div
-              className={`rounded-xl border-2 p-6 ${
-                isDark ? "border-white/20 bg-white/5" : "border-navy bg-white"
+              className={`rounded-xl border p-6 ${
+                isDark ? "border-white/15 bg-white/5" : "border-navy/12 bg-white"
               }`}
             >
               <h3 className={`text-xl ${isDark ? "text-white" : ""}`}>
@@ -156,8 +156,8 @@ export default function ProgramDataStrip({
 
             {/* STEM subject integration bar chart */}
             <div
-              className={`rounded-xl border-2 p-6 ${
-                isDark ? "border-white/20 bg-white/5" : "border-navy bg-white"
+              className={`rounded-xl border p-6 ${
+                isDark ? "border-white/15 bg-white/5" : "border-navy/12 bg-white"
               }`}
             >
               <h3 className={`text-xl ${isDark ? "text-white" : ""}`}>
@@ -212,7 +212,7 @@ export default function ProgramDataStrip({
                   ))}
                   <li
                     className={`rounded-md px-2.5 py-1 font-heading text-xs font-bold ${
-                      isDark ? "bg-lime text-navy" : "bg-lime text-navy"
+                      isDark ? "bg-lime/25 text-lime" : "border border-navy/15 bg-lime/20 text-navy"
                     }`}
                   >
                     + {stats.cgProjectCount} CG Life/Service projects

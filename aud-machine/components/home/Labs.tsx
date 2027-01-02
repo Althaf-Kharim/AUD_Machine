@@ -21,7 +21,7 @@ const badges: Record<string, string> = {
 export default function Labs() {
   return (
     <DomainBackdrop domain="all" surface="ivory" className="border-y-2 border-navy/15">
-      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
+      <section className="aud-shell py-20">
         <h2 className="text-3xl sm:text-4xl">Labs we set up in schools</h2>
         <p className="mt-4 max-w-2xl text-lg">
           Choose one lab or combine them. We plan the equipment, curriculum and
@@ -35,10 +35,10 @@ export default function Labs() {
               <li key={lab.title}>
                 <Link
                   href={lab.href}
-                  className="group flex h-full flex-col overflow-hidden rounded-xl border-2 border-navy bg-white transition hover:-translate-y-0.5 hover:shadow-[6px_6px_0_0_var(--color-navy)]"
+                  className="ios-gloss-card group flex h-full flex-col overflow-hidden rounded-2xl border border-navy/15 bg-white"
                 >
                   {media && (
-                    <div className="relative aspect-[16/10] w-full overflow-hidden border-b-2 border-navy bg-ivory">
+                    <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-navy/10 bg-ivory">
                       <Image
                         src={media.src}
                         alt={media.alt}
@@ -46,7 +46,7 @@ export default function Labs() {
                         sizes="(min-width: 768px) 50vw, 100vw"
                         className="object-cover transition duration-500 group-hover:scale-[1.03]"
                       />
-                      <span className="absolute left-3 top-3 rounded-md border border-navy bg-lime px-2.5 py-0.5 text-xs font-bold uppercase tracking-wide text-navy">
+                      <span className="absolute left-3 top-3 rounded-full border border-navy/15 bg-white/92 px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wide text-navy backdrop-blur-sm">
                         {badges[lab.href]}
                       </span>
                     </div>

@@ -3,7 +3,7 @@ import Link from "next/link";
 export default function FinalCta() {
   return (
     <section>
-      <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
+      <div className="aud-shell py-20">
         <div className="rounded-xl bg-navy p-8 text-cream sm:p-14">
           <h2 className="max-w-2xl text-3xl sm:text-4xl">
             Bring a hands-on lab to your school

@@ -26,7 +26,7 @@ export default function AboutPage() {
   return (
     <>
       <section className="bg-haze">
-        <div className="mx-auto max-w-4xl px-4 py-16 sm:px-6">
+        <div className="aud-shell py-16">
           <h1 className="text-3xl sm:text-5xl">About {site.name}</h1>
           <p className="mt-5 max-w-2xl text-lg">
             {site.fullName} is a STEM education, laboratory and innovation
@@ -58,7 +58,7 @@ export default function AboutPage() {
 
         <ProgramDataStrip tone="light" showBreakdown />
 
-        <div className="mx-auto max-w-4xl space-y-16 px-4 py-16 sm:px-6">
+        <div className="aud-shell space-y-16 py-16">
         <section>
           <h2 className="text-2xl sm:text-3xl">More than kits or coding classes</h2>
           <p className="mt-4 text-lg">
@@ -70,7 +70,7 @@ export default function AboutPage() {
             {scopeItems.map((item) => (
               <li
                 key={item}
-                className="rounded-xl border-2 border-navy/15 bg-white p-5 font-medium text-navy"
+                className="rounded-xl border border-navy/12 bg-white p-5 font-medium text-navy"
               >
                 {item}
               </li>
@@ -84,7 +84,7 @@ export default function AboutPage() {
             {pillars.map((pillar) => (
               <li
                 key={pillar.title}
-                className="rounded-xl border-2 border-navy/15 bg-haze p-6"
+                className="rounded-xl border border-navy/12 bg-haze/70 p-6"
               >
                 <h3 className="text-xl">{pillar.title}</h3>
                 <p className="mt-2">{pillar.text}</p>

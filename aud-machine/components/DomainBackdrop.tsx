@@ -10,8 +10,8 @@ type DomainBackdropProps = {
   children: ReactNode;
 };
 
-// Pure decorative repeating tile SVGs (aria-hidden, low opacity so copy stays crisp).
-// Colors strictly from AUD Machine palette: navy #011958, steel #315b91, lime #b0d503.
+// Pure decorative repeating tile SVGs (aria-hidden).
+// Tuned to ultra-quiet editorial opacity so text and photography always stay calm and crisp.
 function DomainTile({ domain }: { domain: BackdropDomain }) {
   const id = `aud-tile-${domain}`;
 
@@ -22,106 +22,79 @@ function DomainTile({ domain }: { domain: BackdropDomain }) {
       xmlns="http://www.w3.org/2000/svg"
     >
       <defs>
-        <pattern id={id} width="240" height="240" patternUnits="userSpaceOnUse">
-          {/* Subtle circuit dot grid shared across all domains */}
-          <circle cx="12" cy="12" r="1.5" fill="#011958" fillOpacity="0.07" />
-          <circle cx="132" cy="12" r="1.5" fill="#315b91" fillOpacity="0.08" />
-          <circle cx="12" cy="132" r="1.5" fill="#315b91" fillOpacity="0.08" />
-          <circle cx="132" cy="132" r="1.5" fill="#b0d503" fillOpacity="0.22" />
-
-          {/* Corner trace */}
-          <path
-            d="M20 20 H54 L66 32"
-            fill="none"
-            stroke="#315b91"
-            strokeWidth="1.5"
-            strokeOpacity="0.08"
-            strokeLinecap="round"
-          />
+        <pattern id={id} width="280" height="280" patternUnits="userSpaceOnUse">
+          {/* Minimal quiet dot accents */}
+          <circle cx="24" cy="24" r="1.4" fill="#011958" fillOpacity="0.04" />
+          <circle cx="164" cy="24" r="1.4" fill="#315b91" fillOpacity="0.045" />
+          <circle cx="24" cy="164" r="1.4" fill="#315b91" fillOpacity="0.045" />
+          <circle cx="164" cy="164" r="1.6" fill="#b0d503" fillOpacity="0.14" />
 
           {(domain === "all" || domain === "stem") && (
-            <g fill="none" stroke="#011958" strokeWidth="1.6" strokeOpacity="0.06" strokeLinecap="round" strokeLinejoin="round">
-              {/* Compass / ruler triangle */}
-              <path d="M40 96 L78 96 L40 58 Z" />
-              <path d="M48 88 L62 88 L48 74 Z" stroke="#315b91" strokeOpacity="0.08" />
-              {/* Beaker / science flask */}
-              <path d="M168 42 H182 M171 42 V56 L159 76 H191 L179 56 V42" />
-              <line x1="164" y1="68" x2="186" y2="68" stroke="#b0d503" strokeOpacity="0.28" strokeWidth="2" />
-              {/* Bar magnet */}
-              <path d="M84 188 V168 A12 12 0 0 1 108 168 V188" />
-              <line x1="84" y1="181" x2="90" y2="181" />
-              <line x1="102" y1="181" x2="108" y2="181" />
+            <g fill="none" stroke="#011958" strokeWidth="1.25" strokeOpacity="0.038" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M56 112 L92 112 L56 76 Z" />
+              <path d="M196 54 H210 M199 54 V68 L187 86 H219 L207 68 V54" />
+              <line x1="192" y1="79" x2="214" y2="79" stroke="#b0d503" strokeOpacity="0.14" strokeWidth="1.6" />
+              <path d="M104 218 V198 A12 12 0 0 1 128 198 V218" />
             </g>
           )}
 
           {(domain === "all" || domain === "robotics" || domain === "csl") && (
-            <g fill="none" stroke="#011958" strokeWidth="1.6" strokeOpacity="0.06" strokeLinecap="round" strokeLinejoin="round">
-              {/* Spur gear */}
-              <circle cx="192" cy="182" r="14" />
-              <circle cx="192" cy="182" r="6" stroke="#b0d503" strokeOpacity="0.32" strokeWidth="2" />
-              <path d="M192 162 V167 M192 197 V202 M172 182 H177 M207 182 H212 M178 168 L181.5 171.5 M202.5 192.5 L206 196 M206 168 L202.5 171.5 M181.5 192.5 L178 196" />
-              {/* Microcontroller chip */}
-              <rect x="34" y="160" width="28" height="28" rx="4" />
-              <rect x="41" y="167" width="14" height="14" rx="2" stroke="#315b91" strokeOpacity="0.09" />
-              <path d="M40 155 V160 M48 155 V160 M56 155 V160 M40 188 V193 M48 188 V193 M56 188 V193 M29 166 H34 M29 174 H34 M29 182 H34 M62 166 H67 M62 174 H67 M62 182 H67" />
+            <g fill="none" stroke="#011958" strokeWidth="1.25" strokeOpacity="0.038" strokeLinecap="round" strokeLinejoin="round">
+              <circle cx="222" cy="212" r="14" />
+              <circle cx="222" cy="212" r="6" stroke="#b0d503" strokeOpacity="0.15" strokeWidth="1.5" />
+              <path d="M222 192 V197 M222 227 V232 M202 212 H207 M237 212 H242" />
+              <rect x="46" y="186" width="26" height="26" rx="4" />
+              <rect x="53" y="193" width="12" height="12" rx="2" stroke="#315b91" strokeOpacity="0.045" />
             </g>
           )}
 
           {(domain === "all" || domain === "iot") && (
-            <g fill="none" stroke="#315b91" strokeWidth="1.6" strokeOpacity="0.09" strokeLinecap="round">
-              {/* Wi-Fi / telemetry arcs */}
-              <path d="M110 70 A22 22 0 0 1 142 70" />
-              <path d="M116 76 A14 14 0 0 1 136 76" />
-              <circle cx="126" cy="83" r="3" fill="#b0d503" fillOpacity="0.35" stroke="none" />
-              {/* Connected nodes */}
-              <circle cx="152" cy="144" r="3.5" />
-              <circle cx="178" cy="126" r="3.5" />
-              <circle cx="198" cy="140" r="3.5" />
-              <path d="M155 142 L175 128 M181 128 L195 138" />
+            <g fill="none" stroke="#315b91" strokeWidth="1.25" strokeOpacity="0.05" strokeLinecap="round">
+              <path d="M132 84 A20 20 0 0 1 160 84" />
+              <path d="M138 90 A12 12 0 0 1 154 90" />
+              <circle cx="146" cy="96" r="2.2" fill="#b0d503" fillOpacity="0.16" stroke="none" />
+              <circle cx="176" cy="166" r="3" />
+              <circle cx="202" cy="148" r="3" />
+              <circle cx="222" cy="162" r="3" />
+              <path d="M179 164 L199 150 M205 150 L219 160" />
             </g>
           )}
 
           {(domain === "all" || domain === "ai") && (
-            <g fill="none" stroke="#011958" strokeWidth="1.4" strokeOpacity="0.065">
-              {/* Mini neural network */}
-              <line x1="82" y1="54" x2="104" y2="44" />
-              <line x1="82" y1="54" x2="104" y2="64" />
-              <line x1="82" y1="74" x2="104" y2="44" />
-              <line x1="82" y1="74" x2="104" y2="64" />
-              <line x1="104" y1="44" x2="124" y2="54" />
-              <line x1="104" y1="64" x2="124" y2="54" />
-              <circle cx="82" cy="54" r="3.2" fill="#faf9f5" />
-              <circle cx="82" cy="74" r="3.2" fill="#faf9f5" />
-              <circle cx="104" cy="44" r="3.2" fill="#b0d503" fillOpacity="0.38" />
-              <circle cx="104" cy="64" r="3.2" fill="#faf9f5" />
-              <circle cx="124" cy="54" r="3.2" fill="#315b91" fillOpacity="0.22" />
+            <g fill="none" stroke="#011958" strokeWidth="1.15" strokeOpacity="0.036">
+              <line x1="94" y1="68" x2="116" y2="58" />
+              <line x1="94" y1="68" x2="116" y2="78" />
+              <line x1="94" y1="88" x2="116" y2="58" />
+              <line x1="94" y1="88" x2="116" y2="78" />
+              <line x1="116" y1="58" x2="136" y2="68" />
+              <line x1="116" y1="78" x2="136" y2="68" />
+              <circle cx="94" cy="68" r="2.6" fill="none" />
+              <circle cx="94" cy="88" r="2.6" fill="none" />
+              <circle cx="116" cy="58" r="2.6" fill="#b0d503" fillOpacity="0.18" />
+              <circle cx="116" cy="78" r="2.6" fill="none" />
+              <circle cx="136" cy="68" r="2.6" fill="#315b91" fillOpacity="0.12" />
             </g>
           )}
 
-          {(domain === "csl") && (
-            <g fill="none" stroke="#011958" strokeWidth="1.6" strokeOpacity="0.065" strokeLinecap="round" strokeLinejoin="round">
-              {/* Leaf / hydroponics (Life forms) */}
-              <path d="M126 112 C126 94 146 92 148 104 C150 116 134 124 126 112 Z" />
-              <path d="M126 112 L141 101" stroke="#b0d503" strokeOpacity="0.38" strokeWidth="1.8" />
-              {/* Pie / budget motif (Human services) */}
-              <circle cx="84" cy="60" r="14" />
-              <path d="M84 60 L84 46 M84 60 L96 66" />
+          {domain === "csl" && (
+            <g fill="none" stroke="#011958" strokeWidth="1.25" strokeOpacity="0.038" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M148 132 C148 114 168 112 170 124 C172 136 156 144 148 132 Z" />
+              <circle cx="98" cy="74" r="13" />
+              <path d="M98 74 L98 61 M98 74 L109 80" />
             </g>
           )}
 
           {(domain === "atl" || domain === "all") && (
-            <g fill="none" stroke="#011958" strokeWidth="1.5" strokeOpacity="0.06" strokeLinejoin="round">
-              {/* Isometric 3D print cube */}
-              <path d="M206 94 L224 104 V124 L206 134 L188 124 V104 Z" />
-              <path d="M188 104 L206 114 L224 104 M206 114 V134" stroke="#315b91" strokeOpacity="0.08" />
+            <g fill="none" stroke="#011958" strokeWidth="1.2" strokeOpacity="0.035" strokeLinejoin="round">
+              <path d="M236 112 L252 121 V139 L236 148 L220 139 V121 Z" />
+              <path d="M220 121 L236 130 L252 121 M236 130 V148" />
             </g>
           )}
 
           {domain === "atl" && (
-            <g fill="none" stroke="#011958" strokeWidth="1.6" strokeOpacity="0.065" strokeLinecap="round">
-              {/* Idea lightbulb */}
-              <path d="M122 50 A12 12 0 1 1 106 66 V72 H120 V66" />
-              <line x1="108" y1="77" x2="118" y2="77" stroke="#b0d503" strokeOpacity="0.4" strokeWidth="2" />
+            <g fill="none" stroke="#011958" strokeWidth="1.25" strokeOpacity="0.038" strokeLinecap="round">
+              <path d="M138 64 A11 11 0 1 1 124 79 V84 H136 V79" />
+              <line x1="126" y1="89" x2="134" y2="89" stroke="#b0d503" strokeOpacity="0.16" strokeWidth="1.6" />
             </g>
           )}
         </pattern>

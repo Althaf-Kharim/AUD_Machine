@@ -21,7 +21,7 @@ export default function Footer() {
     <footer className="bg-navy text-cream">
       <SquareDivider />
 
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-3 lg:grid-cols-12">
+      <div className="aud-shell grid gap-10 py-14 md:grid-cols-3 lg:grid-cols-12">
         {/* Brand + contact */}
         <div className="md:col-span-3 lg:col-span-5">
           <Logo layout="stacked" tone="light" className="h-24 w-auto" />
@@ -77,7 +77,7 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-cream/15">
-        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-5 text-sm text-cream/70 sm:px-6 md:flex-row md:items-center md:justify-between">
+        <div className="aud-shell flex flex-col gap-3 py-5 text-sm text-cream/70 md:flex-row md:items-center md:justify-between">
           <p>
             © {site.copyrightYear} {site.name}. {site.secondaryTagline}
           </p>

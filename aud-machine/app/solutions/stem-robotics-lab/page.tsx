@@ -34,7 +34,7 @@ export default function StemRoboticsLabPage() {
   return (
     <>
       <section className="bg-haze">
-        <div className="mx-auto max-w-4xl px-4 py-16 sm:px-6">
+        <div className="aud-shell py-16">
           <h1 className="text-3xl sm:text-5xl">STEM and Robotics Lab</h1>
           <p className="mt-5 max-w-2xl text-lg">
             A structured, hands-on lab where students build and program real
@@ -60,11 +60,11 @@ export default function StemRoboticsLabPage() {
           tone="light"
         />
 
-        <div className="mx-auto max-w-4xl px-4 pb-6 sm:px-6">
+        <div className="aud-shell pb-6">
           <DomainMotionGraphic variant="robotics" />
         </div>
 
-        <div className="mx-auto max-w-4xl space-y-16 px-4 py-16 sm:px-6">
+        <div className="aud-shell space-y-16 py-16">
         <section>
           <h2 className="text-2xl sm:text-3xl">What students work with</h2>
           <p className="mt-3 text-lg">
@@ -75,7 +75,7 @@ export default function StemRoboticsLabPage() {
             {capabilities.map((item) => (
               <li
                 key={item.title}
-                className="rounded-xl border-2 border-navy/15 bg-white p-6"
+                className="rounded-xl border border-navy/12 bg-white p-6"
               >
                 <h3 className="text-xl">{item.title}</h3>
                 <p className="mt-2">{item.text}</p>

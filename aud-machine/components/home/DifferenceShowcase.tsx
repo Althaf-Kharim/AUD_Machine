@@ -9,7 +9,7 @@ export default function DifferenceShowcase() {
 
   return (
     <section className="overflow-hidden border-y-2 border-navy/15">
-      <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
+      <div className="aud-shell py-20">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="max-w-3xl">
             <p className="font-heading text-xs font-bold uppercase tracking-widest text-steel">
@@ -29,14 +29,14 @@ export default function DifferenceShowcase() {
         </div>
 
         {/* Interactive Reveal Slider — Typical Kit Vendor vs AUD Machine */}
-        <div className="mt-10 rounded-xl border-2 border-navy bg-haze p-4 sm:p-6">
+        <div className="mt-10 rounded-2xl border border-navy/15 bg-haze/70 p-4 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-3 pb-4">
             <div className="flex flex-wrap items-center gap-2 font-heading text-xs font-bold uppercase tracking-wider">
               <span className="rounded-md border border-navy/30 bg-white px-2.5 py-1 text-navy/70">
                 Typical kit vendor
               </span>
               <span aria-hidden="true" className="text-steel">⇄</span>
-              <span className="rounded-md border border-navy bg-lime px-2.5 py-1 text-navy">
+              <span className="rounded-full border border-navy/15 bg-lime/20 px-2.5 py-1 text-navy">
                 AUD Machine partner
               </span>
             </div>
@@ -58,14 +58,14 @@ export default function DifferenceShowcase() {
               <button
                 type="button"
                 onClick={() => setSplit(split >= 85 ? 12 : 100)}
-                className="rounded-md border-2 border-navy bg-white px-2.5 py-1 text-xs font-semibold text-navy transition hover:bg-lime"
+                className="shrink-0 whitespace-nowrap rounded-full border border-navy/20 bg-white px-3 py-1 text-xs font-semibold text-navy transition hover:bg-lime/20"
               >
                 {split >= 85 ? "Show typical" : "Show AUD"}
               </button>
             </div>
           </div>
 
-          <div className="relative overflow-hidden rounded-xl border-2 border-navy bg-white">
+          <div className="relative overflow-hidden rounded-xl border border-navy/15 bg-white shadow-[0_14px_34px_-22px_rgba(1,25,88,0.2)]">
             {/* Base layer: Typical Kit Vendor */}
             <div className="grid divide-y-2 divide-navy/10 p-5 sm:p-7">
               {comparisonRows.map((row) => (
@@ -118,7 +118,7 @@ export default function DifferenceShowcase() {
               style={{ left: `${split}%` }}
               className="pointer-events-none absolute inset-y-0 z-20 -ml-[2px] w-1 bg-lime shadow-[0_0_0_1px_var(--color-navy)]"
             >
-              <span className="absolute left-1/2 top-1/2 flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-navy bg-lime font-heading text-sm font-bold text-navy shadow-[2px_2px_0_0_var(--color-navy)]">
+              <span className="absolute left-1/2 top-1/2 flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-navy/25 bg-white font-heading text-sm font-bold text-navy shadow-md">
                 ⇄
               </span>
             </div>

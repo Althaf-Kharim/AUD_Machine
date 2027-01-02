@@ -39,7 +39,7 @@ export default function CompositeSkillLab() {
   return (
     <>
       <section className="bg-haze">
-        <div className="mx-auto max-w-4xl px-4 py-16 sm:px-6">
+        <div className="aud-shell py-16">
           <h1 className="text-3xl sm:text-5xl">Composite Skill Lab setup for CBSE schools</h1>
           <p className="mt-5 max-w-2xl text-lg">
             We help schools plan, equip and run a lab that meets CBSE’s
@@ -60,11 +60,11 @@ export default function CompositeSkillLab() {
           tone="light"
         />
 
-        <div className="mx-auto max-w-4xl px-4 pb-6 sm:px-6">
+        <div className="aud-shell pb-6">
           <DomainMotionGraphic variant="iot" />
         </div>
 
-        <div className="mx-auto max-w-4xl space-y-16 px-4 py-16 sm:px-6">
+        <div className="aud-shell space-y-16 py-16">
         <section>
           <h2 className="text-2xl sm:text-3xl">What CBSE requires</h2>
           <ul className="mt-5 list-disc space-y-2 pl-5 text-lg">
@@ -84,7 +84,7 @@ export default function CompositeSkillLab() {
           <h2 className="text-2xl sm:text-3xl">How our lab maps to CBSE’s three forms of work</h2>
           <p className="mt-3 text-lg">Our standard lab is strongest in machines and materials. For the other two forms we pair curriculum projects with tools chosen together with your school.</p>
           <div className="mt-6 overflow-x-auto">
-            <table className="w-full min-w-[640px] border-2 border-navy text-left">
+            <table className="w-full min-w-[640px] border border-navy/20 text-left">
               <thead className="bg-navy text-cream">
                 <tr>
                   <th className="p-3">Form of work</th>
