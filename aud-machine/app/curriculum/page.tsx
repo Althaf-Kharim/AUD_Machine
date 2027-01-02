@@ -15,10 +15,10 @@ export const metadata: Metadata = {
 };
 
 const badgeStyles = {
-  mist: "bg-mist text-navy border-navy",
-  lime: "bg-lime text-navy border-navy",
-  steel: "bg-steel text-white border-navy",
-  navy: "bg-navy text-lime border-navy",
+  mist: "bg-mist/40 text-navy border-navy/15",
+  lime: "bg-lime/25 text-navy border-navy/15",
+  steel: "bg-steel/15 text-navy border-navy/15",
+  navy: "bg-navy text-cream border-navy/15",
 } as const;
 
 export default function CurriculumPage() {
@@ -26,7 +26,7 @@ export default function CurriculumPage() {
 
   return (
     <>
-      <DomainBackdrop domain="stem" surface="ivory" className="border-b-2 border-navy/15">
+      <DomainBackdrop domain="stem" surface="ivory" className="border-b border-navy/10">
         <section className="aud-shell py-16">
           <p className="inline-block rounded-full border border-navy/15 bg-lime/20 px-3.5 py-1 font-heading text-xs font-bold uppercase tracking-wider text-navy">
             Grades 1 – 10 Pathway
@@ -55,7 +55,7 @@ export default function CurriculumPage() {
       <ProgramDataStrip tone="light" showBreakdown={false} showCta={false} />
 
       {/* Grade-band Cover Cards (Overview & competencies only — full chapter syllabus shared on consultation) */}
-      <DomainBackdrop domain="all" surface="ivory" className="border-y-2 border-navy/15">
+      <DomainBackdrop domain="all" surface="ivory" className="border-y border-navy/10">
         <section className="aud-shell py-20">
           <div className="max-w-3xl">
             <p className="font-heading text-xs font-bold uppercase tracking-widest text-steel">
@@ -76,7 +76,7 @@ export default function CurriculumPage() {
               <ScrollReveal key={band.id} delayMs={idx * 60}>
                 <article
                   id={band.id}
-                  className="ios-gloss-card grid overflow-hidden rounded-2xl border border-navy/15 lg:grid-cols-12"
+                  className="ios-gloss-card grid overflow-hidden rounded-2xl border border-navy/12 lg:grid-cols-12"
                 >
                   {/* Visual Cover Side */}
                   <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-navy/10 bg-haze lg:col-span-5 lg:aspect-auto lg:min-h-[300px] lg:border-b-0 lg:border-r">
@@ -89,7 +89,7 @@ export default function CurriculumPage() {
                     />
                     <div className="absolute inset-x-3 top-3 flex flex-wrap items-center justify-between gap-2">
                       <span
-                        className={`rounded-lg border-2 px-3 py-1 font-heading text-xs font-extrabold uppercase tracking-wider shadow-sm ${badgeStyles[band.accentTone]}`}
+                        className={`rounded-lg border px-3 py-1 font-heading text-xs font-bold uppercase tracking-wider shadow-sm backdrop-blur-sm ${badgeStyles[band.accentTone]}`}
                       >
                         {band.gradeLabel}
                       </span>
@@ -165,7 +165,7 @@ export default function CurriculumPage() {
             />
           </div>
 
-          <div className="ios-gloss-card rounded-2xl border border-navy/15 p-8 sm:p-10 lg:col-span-6">
+          <div className="ios-gloss-card rounded-2xl border border-navy/12 p-8 sm:p-10 lg:col-span-6">
             <p className="font-heading text-xs font-bold uppercase tracking-widest text-steel">
               For principals &amp; academic coordinators
             </p>

@@ -1,4 +1,4 @@
-// Central registry of all 24 unbranded, enhanced AUD Machine visuals.
+// Central registry of all 27 unbranded, enhanced AUD Machine visuals.
 // Strict rule: each image is assigned to ONE unique content-page slot so zero images repeat across pages.
 // All filenames use lowercase public/images/photos/ for Linux/Vercel compatibility.
 
@@ -334,6 +334,44 @@ export const allMedia: MediaItem[] = [
     visualNote: "Enhanced hardware view",
     assignedPage: "How We Work",
     assignedHref: "/how-we-work",
+  },
+
+  // ---- Step 16: Dedicated Grade-Band Covers on /curriculum (3 unique) ----
+  {
+    id: "grades-3-4-simple-machines",
+    src: "/images/photos/grades-3-4-simple-machines.png",
+    alt: "Wooden tabletop showing a lever balance, brass pulley frame, wooden wheel-and-axle cart, meshing navy and lime gear board, pinwheel, simple bulb circuit, and arrow sequence tiles",
+    title: "Grades 3–4 Simple Machines & Logic",
+    caption: "Hands-on levers, pulleys, gears, simple electrical pathways, and visual sequencing models.",
+    category: "Early STEM",
+    aspect: "4:3",
+    visualNote: "Illustrative visual",
+    assignedPage: "Curriculum (Grades 3–4)",
+    assignedHref: "/curriculum#grades-3-4",
+  },
+  {
+    id: "grades-5-6-circuits-coding-3d",
+    src: "/images/photos/grades-5-6-circuits-coding-3d.png",
+    alt: "Microcontroller wired to a breadboard with ultrasonic sensor, LED, and buzzer beside a lime 3D-printed bracket and a laptop displaying block coding and a 3D CAD model",
+    title: "Grades 5–6 Circuits, Coding & 3D Design",
+    caption: "Interactive electronics, event-driven block coding, and introductory 3D spatial modeling.",
+    category: "3D & Makerspace",
+    aspect: "4:3",
+    visualNote: "Illustrative visual",
+    assignedPage: "Curriculum (Grades 5–6)",
+    assignedHref: "/curriculum#grades-5-6",
+  },
+  {
+    id: "grades-7-8-robotics-iot-3d",
+    src: "/images/photos/grades-7-8-robotics-iot-3d.png",
+    alt: "Acrylic four-wheel robot rover with servo-mounted ultrasonic sensor beside a Wi-Fi IoT OLED telemetry board, lime and navy 3D-printed gears, caliper, and notebook",
+    title: "Grades 7–8 Robotics, IoT & Fabrication",
+    caption: "Multi-sensor rovers, connected environmental telemetry, and 3D-printed mechanical assemblies.",
+    category: "Robotics & Sensors",
+    aspect: "4:3",
+    visualNote: "Illustrative visual",
+    assignedPage: "Curriculum (Grades 7–8)",
+    assignedHref: "/curriculum#grades-7-8",
   },
 ];
 

@@ -46,9 +46,9 @@ export const gradeCovers: GradeCover[] = [
     subtitle:
       "Moving from everyday observation to wheels, gears, levers, energy transfer, and structured visual sequencing.",
     accentTone: "lime",
-    imageSrc: "/images/photos/collaborative-blocks-table.png",
+    imageSrc: "/images/photos/grades-3-4-simple-machines.png",
     imageAlt:
-      "Two pairs of hands assembling colorful building blocks and structural models beside a sorted component tray",
+      "Wooden tabletop showing a lever balance, brass pulley frame, wooden wheel-and-axle cart, meshing navy and lime gear board, pinwheel, simple bulb circuit, and arrow sequence tiles",
     focusAreas: [
       "Levers, pulleys, gears, and wheel-and-axle mechanisms",
       "Air pressure, energy, and basic electrical pathways",
@@ -66,9 +66,9 @@ export const gradeCovers: GradeCover[] = [
     subtitle:
       "Introducing programmable controllers, input sensors, actuators, and introductory 3D spatial design.",
     accentTone: "steel",
-    imageSrc: "/images/photos/robotics-sensor-build.png",
+    imageSrc: "/images/photos/grades-5-6-circuits-coding-3d.png",
     imageAlt:
-      "Close-up of hands connecting an Arduino board, ultrasonic distance sensor, micro servo, and glowing green LED on a breadboard",
+      "Microcontroller wired to a breadboard with ultrasonic sensor, LED, and buzzer beside a lime 3D-printed bracket and a laptop displaying block coding and a 3D CAD model",
     focusAreas: [
       "Breadboard circuits, LEDs, buzzers, and distance/light sensors",
       "Event-driven coding and real-world sensor triggers",
@@ -86,9 +86,9 @@ export const gradeCovers: GradeCover[] = [
     subtitle:
       "Designing multi-sensor rovers, connected environmental monitors, and custom 3D-printed mechanical assemblies.",
     accentTone: "navy",
-    imageSrc: "/images/photos/iot-weather-station.png",
+    imageSrc: "/images/photos/grades-7-8-robotics-iot-3d.png",
     imageAlt:
-      "Tabletop IoT weather station with Wi-Fi microcontroller wired to blue humidity sensor, mini OLED display, and solar panel",
+      "Acrylic four-wheel robot rover with servo-mounted ultrasonic sensor beside a Wi-Fi IoT OLED telemetry board, lime and navy 3D-printed gears, caliper, and notebook",
     focusAreas: [
       "Closed-loop robotics, motor control, and navigation logic",
       "IoT environmental sensing and live telemetry dashboards",
