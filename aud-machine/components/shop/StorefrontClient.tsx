@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
@@ -7,6 +7,8 @@ import type { StoreProduct } from "@/lib/store/types";
 import { MAX_COMPARE_ITEMS, useStore } from "./StoreContext";
 import ProductArtwork from "./ProductArtwork";
 import ShopHeader from "./ShopHeader";
+import OrderSubmitPanel from "./OrderSubmitPanel";
+import QuoteSubmitPanel from "./QuoteSubmitPanel";
 
 type SortMode = "relevance" | "price_asc" | "price_desc" | "name_asc";
 
@@ -328,7 +330,7 @@ export default function StorefrontClient({
             min={1}
             value={maxPrice}
             onChange={(e) => setMaxPrice(e.target.value)}
-            placeholder="Max price (₹)"
+            placeholder="Max price (â‚¹)"
             aria-label="Maximum retail price in INR"
             className="rounded-xl border border-navy/15 bg-ivory px-3 py-2 text-sm text-navy"
           />
@@ -560,7 +562,7 @@ export default function StorefrontClient({
                             : entries
                                 .slice(0, 4)
                                 .map(([k, v]) => `${k}: ${v}`)
-                                .join(" · ")}
+                                .join(" Â· ")}
                         </td>
                       );
                     })}
@@ -581,13 +583,14 @@ export default function StorefrontClient({
             {cart.length === 0 ? (
               <p className="mt-2 text-sm text-ink/70">No retail items added yet.</p>
             ) : (
+              <>
               <ul className="mt-3 divide-y divide-navy/10 text-sm">
                 {cart.map((item) => (
                   <li key={item.id} className="flex items-center justify-between gap-3 py-2.5">
                     <div>
                       <p className="font-semibold text-navy">{item.name}</p>
                       <p className="font-mono text-xs text-steel">
-                        {item.sku} · {formatInr(item.selling_price)} each
+                        {item.sku} Â· {formatInr(item.selling_price)} each
                       </p>
                     </div>
                     <div className="flex items-center gap-2">
@@ -597,7 +600,7 @@ export default function StorefrontClient({
                         className="glass-icon-btn h-7 w-7 text-xs"
                         aria-label={`Decrease quantity for ${item.name}`}
                       >
-                        −
+                        âˆ’
                       </button>
                       <span className="w-6 text-center font-mono text-xs">{item.quantity}</span>
                       <button
@@ -619,6 +622,23 @@ export default function StorefrontClient({
                   </li>
                 ))}
               </ul>
+              <div className="mt-4 border-t border-navy/10 pt-4">
+                <OrderSubmitPanel
+                  items={cart.map((item) => ({
+                    productId: item.id,
+                    sku: item.sku,
+                    title: item.name,
+                    qty: item.quantity,
+                    unitPriceInr: item.selling_price ?? 0,
+                    pricingMode: "retail",
+                  }))}
+                  onSuccess={() => {
+                    cart.forEach((c) => removeFromCart(c.id));
+                    notify("Retail order submitted.");
+                  }}
+                />
+              </div>
+              </>
             )}
           </div>
 
@@ -635,7 +655,7 @@ export default function StorefrontClient({
                     <div>
                       <p className="font-semibold text-navy">{item.name}</p>
                       <p className="font-mono text-xs text-steel">
-                        {item.sku} · Qty {item.quantity}
+                        {item.sku} Â· Qty {item.quantity}
                       </p>
                     </div>
                     <button
@@ -655,3 +675,7 @@ export default function StorefrontClient({
     </div>
   );
 }
+
+
+
+

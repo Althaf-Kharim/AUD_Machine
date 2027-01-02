@@ -1,10 +1,11 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { createClient } from "@/lib/supabase/client";
 import type { CustomerAddress, CustomerProfile, WishlistEntry } from "@/lib/store/account";
 import ShopHeader from "./ShopHeader";
+import AccountOrdersQuotesPanel from "./AccountOrdersQuotesPanel";
 
 export default function AccountClient({
   configured,
@@ -218,7 +219,7 @@ export default function AccountClient({
                 disabled={busy || !configured}
                 className="btn btn-primary w-full"
               >
-                {busy ? "Please wait…" : authMode === "signin" ? "Sign In" : "Create Account"}
+                {busy ? "Please waitâ€¦" : authMode === "signin" ? "Sign In" : "Create Account"}
               </button>
             </form>
 
@@ -361,7 +362,7 @@ export default function AccountClient({
                       >
                         <div>
                           <p className="font-semibold text-navy">
-                            {addr.label} · {addr.recipient_name}
+                            {addr.label} Â· {addr.recipient_name}
                           </p>
                           <p className="text-xs text-ink/80">
                             {addr.line1}, {addr.city}, {addr.state} - {addr.postal_code}
@@ -411,9 +412,16 @@ export default function AccountClient({
                 )}
               </div>
             </div>
+              <div className="rounded-2xl border border-navy/15 bg-cream p-6">
+                <h2 className="text-lg font-bold text-navy">Orders &amp; BOM Quotes</h2>
+                <div className="mt-3">
+                  <AccountOrdersQuotesPanel email={email ?? undefined} />
+                </div>
+              </div>
           </div>
         )}
       </section>
     </div>
   );
 }
+
