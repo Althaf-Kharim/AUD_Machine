@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import DomainBackdrop from "@/components/DomainBackdrop";
 import { labs } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -45,8 +46,9 @@ const comparisons = [
 export default function SolutionsPage() {
   return (
     <>
-      <section className="bg-haze">
-        <div className="aud-shell py-16">
+      <DomainBackdrop domain="all" surface="ivory" className="border-b border-navy/10">
+        <section className="bg-transparent">
+          <div className="aud-shell py-16">
           <h1 className="text-3xl sm:text-5xl">Lab solutions for schools</h1>
           <p className="mt-5 max-w-2xl text-lg">
             Choose a single lab or combine spaces across grades. Every setup can
@@ -61,8 +63,9 @@ export default function SolutionsPage() {
               View curriculum
             </Link>
           </div>
-        </div>
-      </section>
+          </div>
+        </section>
+      </DomainBackdrop>
 
       <div className="aud-shell space-y-16 py-16">
         <section>

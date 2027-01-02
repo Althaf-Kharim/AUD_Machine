@@ -3,7 +3,7 @@ import { fiveE } from "@/lib/content";
 // The 5E framework is a real sequence, so numbering fits here.
 export default function Method() {
   return (
-    <section>
+    <section className="bg-transparent">
       <div className="aud-shell py-20">
         <h2 className="text-3xl sm:text-4xl">How every lesson works</h2>
         <p className="mt-4 max-w-2xl text-lg">

@@ -2,7 +2,7 @@ import { pillars } from "@/lib/content";
 
 export default function Pillars() {
   return (
-    <section className="border-t-2 border-navy">
+    <section className="bg-transparent">
       <div className="aud-shell grid gap-10 py-20 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <h2 className="text-3xl sm:text-4xl">

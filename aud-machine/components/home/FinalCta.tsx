@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export default function FinalCta() {
   return (
-    <section>
+    <section className="bg-transparent">
       <div className="aud-shell py-20">
         <div className="rounded-xl bg-navy p-8 text-cream sm:p-14">
           <h2 className="max-w-2xl text-3xl sm:text-4xl">

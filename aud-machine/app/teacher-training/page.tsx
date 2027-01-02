@@ -37,8 +37,9 @@ const focusAreas = [
 export default function TeacherTrainingPage() {
   return (
     <>
-      <section className="bg-haze">
-        <div className="aud-shell py-16">
+      <DomainBackdrop domain="stem" surface="ivory" className="border-b border-navy/10">
+        <section className="bg-transparent">
+          <div className="aud-shell py-16">
           <h1 className="text-3xl sm:text-5xl">Teacher training</h1>
           <p className="mt-5 max-w-2xl text-lg">
             A lab succeeds when teachers feel comfortable running it. Our
@@ -53,8 +54,9 @@ export default function TeacherTrainingPage() {
               See how we work
             </Link>
           </div>
-        </div>
-      </section>
+          </div>
+        </section>
+      </DomainBackdrop>
 
       <DomainBackdrop domain="stem" surface="ivory">
         <PageVisualBand

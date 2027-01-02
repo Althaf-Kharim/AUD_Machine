@@ -47,8 +47,9 @@ const faqs: [string, string][] = [
 export default function AtalTinkeringLabPage() {
   return (
     <>
-      <section className="bg-haze">
-        <div className="aud-shell py-16">
+      <DomainBackdrop domain="atl" surface="ivory" className="border-b border-navy/10">
+        <section className="bg-transparent">
+          <div className="aud-shell py-16">
           <h1 className="text-3xl sm:text-5xl">Atal Tinkering Lab</h1>
           <p className="mt-5 max-w-2xl text-lg">
             Planning, setup and ongoing programme support for school tinkering
@@ -63,8 +64,9 @@ export default function AtalTinkeringLabPage() {
               All lab solutions
             </Link>
           </div>
-        </div>
-      </section>
+          </div>
+        </section>
+      </DomainBackdrop>
 
       <DomainBackdrop domain="atl" surface="ivory">
         <PageVisualBand

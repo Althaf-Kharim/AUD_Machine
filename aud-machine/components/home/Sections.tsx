@@ -3,7 +3,7 @@ import { differences, journey, faqs } from "@/lib/home";
 
 export function Difference() {
   return (
-    <section>
+    <section className="bg-transparent">
       <div className="aud-shell py-20">
         <h2 className="text-3xl sm:text-4xl">What makes AUD Machine different</h2>
         <ul className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
@@ -21,7 +21,7 @@ export function Difference() {
 
 export function Journey() {
   return (
-    <section>
+    <section className="bg-transparent">
       <div className="aud-shell py-20">
         <h2 className="text-3xl sm:text-4xl">How we work with a school</h2>
         <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -46,7 +46,7 @@ export function Journey() {
 
 export function Faq() {
   return (
-    <section className="border-t-2 border-navy/15 bg-haze">
+    <section className="border-t border-navy/8 bg-haze">
       <div className="aud-shell py-20">
         <div className="mx-auto max-w-4xl">
           <h2 className="text-3xl sm:text-4xl">Common questions</h2>

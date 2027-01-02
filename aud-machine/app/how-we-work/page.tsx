@@ -24,8 +24,9 @@ const stepDetails = [
 export default function HowWeWorkPage() {
   return (
     <>
-      <section className="bg-haze">
-        <div className="aud-shell py-16">
+      <DomainBackdrop domain="iot" surface="ivory" className="border-b border-navy/10">
+        <section className="bg-transparent">
+          <div className="aud-shell py-16">
           <h1 className="text-3xl sm:text-5xl">How we work</h1>
           <p className="mt-5 max-w-2xl text-lg">
             Setting up a lab is only the start. We partner with schools through
@@ -40,8 +41,9 @@ export default function HowWeWorkPage() {
               About teacher training
             </Link>
           </div>
-        </div>
-      </section>
+          </div>
+        </section>
+      </DomainBackdrop>
 
       <DomainBackdrop domain="iot" surface="ivory">
         <PageVisualBand

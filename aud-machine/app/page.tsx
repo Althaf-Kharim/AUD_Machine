@@ -11,42 +11,44 @@ import { Journey, Faq } from "@/components/home/Sections";
 import FinalCta from "@/components/home/FinalCta";
 import ScrollReveal from "@/components/ScrollReveal";
 
-// Step 13: Executive-arranged homepage flow with fluid iOS-style scroll transitions,
-// alternating white/ivory domain icon backdrops, zero repeated images, and vector animations.
+// Step 15: Warm AUD Machine archival ivory base with detailed blueprint icons,
+// balanced 110%/125% proportions, compact framed Hero slideshow, and glossy vintage glass transitions.
 export default function Home() {
   return (
     <>
-      <DomainBackdrop domain="all" surface="white">
+      <DomainBackdrop domain="all" surface="ivory">
         <Hero />
       </DomainBackdrop>
 
-      <ScrollReveal>
-        <Pillars />
-      </ScrollReveal>
+      <DomainBackdrop domain="stem" surface="white" className="border-t border-navy/8">
+        <ScrollReveal>
+          <Pillars />
+        </ScrollReveal>
+      </DomainBackdrop>
 
       <ScrollReveal>
         <Labs />
       </ScrollReveal>
 
-      <DomainBackdrop domain="stem" surface="white">
+      <DomainBackdrop domain="robotics" surface="ivory" className="border-t border-navy/8">
         <ScrollReveal>
           <DifferenceShowcase />
         </ScrollReveal>
       </DomainBackdrop>
 
-      <section className="border-t-2 border-navy/15 bg-white">
-        <div className="aud-shell py-14">
+      <DomainBackdrop domain="ai" surface="ivory-deep" className="border-t border-navy/8">
+        <section className="aud-shell py-12 lg:py-16">
           <ScrollReveal variant="scale">
             <DomainMotionGraphic variant="ecosystem" />
           </ScrollReveal>
-        </div>
-      </section>
+        </section>
+      </DomainBackdrop>
 
       <ScrollReveal>
         <ProgramDataStrip tone="haze" showBreakdown={false} />
       </ScrollReveal>
 
-      <DomainBackdrop domain="csl" surface="ivory" className="border-t-2 border-navy/15">
+      <DomainBackdrop domain="csl" surface="ivory" className="border-t border-navy/8">
         <ScrollReveal>
           <Method />
         </ScrollReveal>
@@ -56,7 +58,7 @@ export default function Home() {
         <Pathway />
       </ScrollReveal>
 
-      <DomainBackdrop domain="iot" surface="white">
+      <DomainBackdrop domain="iot" surface="ivory-deep" className="border-t border-navy/8">
         <ScrollReveal>
           <Journey />
         </ScrollReveal>

@@ -3,7 +3,7 @@ import { gradeBands } from "@/lib/home";
 
 export default function Pathway() {
   return (
-    <section className="border-t-2 border-navy/15 bg-haze">
+    <section className="border-t border-navy/8 bg-haze">
       <div className="aud-shell py-20">
         <h2 className="text-3xl sm:text-4xl">A learning path for Grades 1 to 10</h2>
         <p className="mt-4 max-w-2xl text-lg">

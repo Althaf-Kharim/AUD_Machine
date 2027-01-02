@@ -8,7 +8,7 @@ export default function DifferenceShowcase() {
   const [split, setSplit] = useState(58); // % width revealing AUD Machine side
 
   return (
-    <section className="overflow-hidden border-y-2 border-navy/15">
+    <section className="overflow-hidden bg-transparent">
       <div className="aud-shell py-20">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="max-w-3xl">

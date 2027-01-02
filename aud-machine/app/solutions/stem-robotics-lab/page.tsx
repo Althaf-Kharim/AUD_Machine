@@ -33,8 +33,9 @@ const capabilities = [
 export default function StemRoboticsLabPage() {
   return (
     <>
-      <section className="bg-haze">
-        <div className="aud-shell py-16">
+      <DomainBackdrop domain="robotics" surface="ivory" className="border-b border-navy/10">
+        <section className="bg-transparent">
+          <div className="aud-shell py-16">
           <h1 className="text-3xl sm:text-5xl">STEM and Robotics Lab</h1>
           <p className="mt-5 max-w-2xl text-lg">
             A structured, hands-on lab where students build and program real
@@ -49,8 +50,9 @@ export default function StemRoboticsLabPage() {
               Browse sample projects
             </Link>
           </div>
-        </div>
-      </section>
+          </div>
+        </section>
+      </DomainBackdrop>
 
       <DomainBackdrop domain="robotics" surface="ivory">
         <PageVisualBand

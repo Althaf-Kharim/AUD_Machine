@@ -7,9 +7,9 @@
   --color-mist: #a9c6e8;
   --color-haze: #eaf1f8;
   --color-coral: #e85b50;
-  --color-ink: #303846;
-  --color-cream: #ffffff;
-  --color-ivory: #faf9f5;
+  --color-ink: #2c3545;
+  --color-cream: #fcfbf6;
+  --color-ivory: #f6f4ec;
 }
 
 @theme inline {
@@ -23,13 +23,14 @@
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    font-size: 16px;
   }
 
   body {
-    background-color: #ffffff;
+    background-color: #f6f4ec;
     color: var(--color-ink);
     font-family: var(--font-sans);
-    line-height: 1.65;
+    line-height: 1.62;
     overflow-x: hidden;
   }
 
@@ -41,7 +42,7 @@
     font-family: var(--font-heading);
     font-weight: 700;
     letter-spacing: -0.025em;
-    line-height: 1.15;
+    line-height: 1.16;
   }
 
   .bg-navy :is(h1, h2, h3, h4) {
@@ -55,49 +56,116 @@
 }
 
 .bg-ivory {
-  background-color: #faf9f5;
+  background-color: #f6f4ec;
 }
 
-/* ---------- Fluid Widescreen Shell (Eliminates cramped left/right gaps at 100% zoom) ---------- */
+.bg-ivory-deep {
+  background-color: #efede3;
+}
+
+.bg-ivory-card {
+  background-color: #fcfbf6;
+}
+
+/* ---------- Balanced Widescreen Shell (Tuned for 100%, 110% & 125% zoom) ---------- */
 .aud-shell {
   width: 100%;
-  max-width: 1600px;
+  max-width: 1360px;
   margin-inline: auto;
-  padding-inline: clamp(1.25rem, 3.5vw, 3.75rem);
+  padding-inline: clamp(1rem, 2.8vw, 2.75rem);
 }
 
-/* ---------- Calm Apple-Inspired Glass Surfaces (Low saturation, soft hairlines) ---------- */
+/* ---------- Aesthetic Vintage Frosted-Glass Surfaces ---------- */
 .ios-glass-nav {
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: saturate(140%) blur(20px);
-  -webkit-backdrop-filter: saturate(140%) blur(20px);
-  box-shadow: 0 1px 0 0 rgba(1, 25, 88, 0.06), 0 8px 28px -18px rgba(1, 25, 88, 0.12);
+  background: rgba(246, 244, 236, 0.72);
+  backdrop-filter: saturate(145%) blur(20px);
+  -webkit-backdrop-filter: saturate(145%) blur(20px);
+  border-bottom: 1px solid rgba(1, 25, 88, 0.08);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.72),
+    0 10px 30px -22px rgba(1, 25, 88, 0.18);
 }
 
 .nav-dock {
-  background: rgba(250, 249, 245, 0.86);
-  border: 1px solid rgba(1, 25, 88, 0.09);
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
+  position: relative;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 253, 247, 0.56) 0%,
+    rgba(242, 239, 229, 0.44) 100%
+  );
+  backdrop-filter: saturate(150%) blur(18px);
+  -webkit-backdrop-filter: saturate(150%) blur(18px);
+  border: 1px solid rgba(1, 25, 88, 0.12);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.85),
+    inset 0 -1px 0 0 rgba(1, 25, 88, 0.04),
+    0 6px 20px -14px rgba(1, 25, 88, 0.18);
+}
+
+/* Sliding translucent glass pill inside center navbar */
+.nav-glide-pill {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 0;
+  border-radius: 9999px;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(16, 42, 108, 0.84) 0%,
+    rgba(1, 25, 88, 0.90) 100%
+  );
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(176, 213, 3, 0.28);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.28),
+    0 4px 12px -4px rgba(1, 25, 88, 0.34);
+  transition:
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.25s ease;
+}
+
+.nav-glide-pill-hover {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.65) 0%,
+    rgba(234, 241, 248, 0.5) 100%
+  );
+  border: 1px solid rgba(1, 25, 88, 0.14);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.9),
+    0 3px 10px -4px rgba(1, 25, 88, 0.12);
 }
 
 .ios-glass-panel {
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: saturate(140%) blur(20px);
-  -webkit-backdrop-filter: saturate(140%) blur(20px);
+  background: rgba(252, 251, 246, 0.88);
+  backdrop-filter: saturate(150%) blur(24px);
+  -webkit-backdrop-filter: saturate(150%) blur(24px);
+  border: 1px solid rgba(1, 25, 88, 0.12);
   box-shadow:
-    0 0 0 1px rgba(1, 25, 88, 0.08),
-    0 20px 44px -18px rgba(1, 25, 88, 0.14);
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.9),
+    0 24px 48px -20px rgba(1, 25, 88, 0.18);
 }
 
 .ios-gloss-card {
   position: relative;
   overflow: hidden;
-  background: #ffffff;
-  border-color: rgba(1, 25, 88, 0.12);
-  box-shadow: 0 6px 24px -14px rgba(1, 25, 88, 0.08);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 254, 250, 0.9) 0%,
+    rgba(248, 246, 239, 0.82) 100%
+  );
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(1, 25, 88, 0.11);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.88),
+    0 8px 26px -16px rgba(1, 25, 88, 0.12);
   transition:
-    transform 0.38s cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.38s cubic-bezier(0.22, 1, 0.36, 1),
     border-color 0.28s ease;
 }
 
@@ -108,125 +176,96 @@
   pointer-events: none;
   background: linear-gradient(
     115deg,
-    rgba(255, 255, 255, 0) 28%,
-    rgba(255, 255, 255, 0.42) 50%,
-    rgba(234, 241, 248, 0.2) 64%,
-    rgba(255, 255, 255, 0) 78%
+    rgba(255, 255, 255, 0) 26%,
+    rgba(255, 255, 255, 0.45) 48%,
+    rgba(176, 213, 3, 0.08) 60%,
+    rgba(255, 255, 255, 0) 76%
   );
-  transform: translateX(-120%);
-  transition: transform 0.72s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateX(-125%);
+  transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .ios-gloss-card:hover {
   transform: translateY(-3px);
-  border-color: rgba(49, 91, 145, 0.32);
-  box-shadow: 0 16px 34px -16px rgba(1, 25, 88, 0.14);
+  border-color: rgba(49, 91, 145, 0.3);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.96),
+    0 18px 34px -18px rgba(1, 25, 88, 0.18);
 }
 
 .ios-gloss-card:hover::after {
-  transform: translateX(120%);
+  transform: translateX(125%);
 }
 
 .ios-gloss-card:active {
-  transform: translateY(-1px) scale(0.995);
+  transform: translateY(-1px) scale(0.992);
+}
+
+/* ---------- Vintage Editorial Frame (Slideshow archival matte bezel) ---------- */
+.vintage-frame {
+  position: relative;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 254, 249, 0.78) 0%,
+    rgba(244, 241, 231, 0.72) 100%
+  );
+  backdrop-filter: saturate(140%) blur(18px);
+  -webkit-backdrop-filter: saturate(140%) blur(18px);
+  border: 1px solid rgba(1, 25, 88, 0.16);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.92),
+    inset 0 -1px 0 0 rgba(1, 25, 88, 0.05),
+    0 20px 44px -22px rgba(1, 25, 88, 0.22),
+    0 4px 12px -6px rgba(1, 25, 88, 0.08);
+}
+
+/* Subtle glossy sheen across interactive pills & buttons */
+.glass-sheen {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.glass-sheen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    118deg,
+    rgba(255, 255, 255, 0) 20%,
+    rgba(255, 255, 255, 0.42) 48%,
+    rgba(176, 213, 3, 0.14) 58%,
+    rgba(255, 255, 255, 0) 78%
+  );
+  transform: translateX(-130%);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.glass-sheen:hover::before {
+  transform: translateX(130%);
 }
 
 .ios-pill {
   white-space: nowrap;
   transition:
-    transform 0.26s cubic-bezier(0.16, 1, 0.3, 1),
-    background-color 0.22s ease,
-    border-color 0.22s ease,
-    color 0.22s ease,
-    box-shadow 0.24s ease;
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.24s ease,
+    border-color 0.24s ease,
+    color 0.24s ease,
+    box-shadow 0.28s ease;
 }
 
 .ios-pill:active {
-  transform: scale(0.97);
+  transform: scale(0.96);
 }
 
-/* ---------- Buttons: Always Single-Line, Matte & Un-Saturated ---------- */
+/* ---------- Buttons: Glossy Transparent Aesthetic Vintage (Proportional for 125% zoom) ---------- */
 .btn {
   position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  white-space: nowrap;
-  flex-shrink: 0;
-  border-radius: 0.7rem;
-  border-width: 1.5px;
-  border-style: solid;
-  font-family: var(--font-heading);
-  font-weight: 600;
-  font-size: 0.9375rem;
-  padding: 0.78rem 1.45rem;
-  line-height: 1.15;
-  transition:
-    transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
-    background-color 0.22s ease,
-    border-color 0.22s ease,
-    color 0.22s ease,
-    box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.btn:hover {
-  transform: translateY(-1.5px);
-}
-
-.btn:active {
-  transform: translateY(0) scale(0.98);
-}
-
-.btn-primary {
-  background-color: var(--color-navy);
-  border-color: var(--color-navy);
-  color: #ffffff;
-  box-shadow: 0 6px 18px -10px rgba(1, 25, 88, 0.35);
-}
-
-.btn-primary:hover {
-  background-color: var(--color-steel);
-  border-color: var(--color-steel);
-  box-shadow: 0 10px 22px -10px rgba(49, 91, 145, 0.32);
-}
-
-.btn-outline {
-  background-color: #ffffff;
-  border-color: rgba(1, 25, 88, 0.26);
-  color: var(--color-navy);
-}
-
-.btn-outline:hover {
-  background-color: var(--color-haze);
-  border-color: var(--color-navy);
-}
-
-.btn-lime-on-dark {
-  background-color: var(--color-lime);
-  border-color: var(--color-lime);
-  color: var(--color-navy);
-}
-
-.btn-lime-on-dark:hover {
-  background-color: #ffffff;
-  border-color: #ffffff;
-}
-
-.btn-outline-light {
-  background-color: rgba(255, 255, 255, 0.06);
-  border-color: rgba(255, 255, 255, 0.45);
-  color: #ffffff;
-}
-
-.btn-outline-light:hover {
-  border-color: var(--color-lime);
-  color: var(--color-lime);
-  background-color: rgba(176, 213, 3, 0.08);
-}
-
-/* Soft translucent lime pill for Shop Now — distinct without screaming neon */
-.ios-shop-btn {
+  overflow: hidden;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -234,28 +273,247 @@
   white-space: nowrap;
   flex-shrink: 0;
   border-radius: 9999px;
-  border: 1px solid rgba(1, 25, 88, 0.16);
-  background-color: rgba(176, 213, 3, 0.16);
+  border-width: 1px;
+  border-style: solid;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.875rem;
+  padding: 0.66rem 1.32rem;
+  line-height: 1.15;
+  backdrop-filter: saturate(145%) blur(16px);
+  -webkit-backdrop-filter: saturate(145%) blur(16px);
+  transition:
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.28s ease,
+    background-color 0.28s ease,
+    border-color 0.26s ease,
+    color 0.24s ease,
+    box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0) 20%,
+    rgba(255, 255, 255, 0.36) 49%,
+    rgba(176, 213, 3, 0.16) 60%,
+    rgba(255, 255, 255, 0) 78%
+  );
+  transform: translateX(-135%);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.btn > * {
+  position: relative;
+  z-index: 1;
+}
+
+.btn:hover {
+  transform: translateY(-1.5px);
+}
+
+.btn:hover::before {
+  transform: translateX(135%);
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.965);
+}
+
+/* Smoked Translucent AUD Navy Glass */
+.btn-primary {
+  background: linear-gradient(
+    180deg,
+    rgba(17, 45, 114, 0.84) 0%,
+    rgba(1, 25, 88, 0.90) 100%
+  );
+  border-color: rgba(1, 25, 88, 0.65);
+  color: #fcfbf6;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.3),
+    inset 0 -1px 0 0 rgba(176, 213, 3, 0.18),
+    0 8px 20px -10px rgba(1, 25, 88, 0.44);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(
+    180deg,
+    rgba(56, 102, 158, 0.82) 0%,
+    rgba(49, 91, 145, 0.88) 100%
+  );
+  border-color: rgba(49, 91, 145, 0.72);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.38),
+    inset 0 -1px 0 0 rgba(176, 213, 3, 0.25),
+    0 12px 24px -10px rgba(49, 91, 145, 0.38);
+}
+
+/* Ultra-Transparent Frosted Ivory Glass */
+.btn-outline {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 254, 249, 0.52) 0%,
+    rgba(244, 241, 232, 0.36) 100%
+  );
+  border-color: rgba(1, 25, 88, 0.20);
+  color: var(--color-navy);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.88),
+    0 4px 14px -8px rgba(1, 25, 88, 0.16);
+}
+
+.btn-outline:hover {
+  background: linear-gradient(
+    180deg,
+    rgba(234, 241, 248, 0.72) 0%,
+    rgba(176, 213, 3, 0.14) 100%
+  );
+  border-color: rgba(1, 25, 88, 0.36);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.96),
+    0 10px 20px -10px rgba(1, 25, 88, 0.2);
+}
+
+.btn-lime-on-dark {
+  background: rgba(176, 213, 3, 0.82);
+  border-color: rgba(255, 255, 255, 0.45);
+  color: var(--color-navy);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.55),
+    0 8px 20px -8px rgba(176, 213, 3, 0.35);
+}
+
+.btn-lime-on-dark:hover {
+  background: rgba(252, 251, 246, 0.92);
+  border-color: #fcfbf6;
+}
+
+.btn-outline-light {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.36);
+  color: #fcfbf6;
+}
+
+.btn-outline-light:hover {
+  border-color: rgba(176, 213, 3, 0.75);
+  color: var(--color-lime);
+  background: rgba(176, 213, 3, 0.12);
+}
+
+/* Vintage Frosted Olive-Lime Glass Pill for Shop Now */
+.ios-shop-btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  border: 1px solid rgba(1, 25, 88, 0.18);
+  background: linear-gradient(
+    180deg,
+    rgba(176, 213, 3, 0.22) 0%,
+    rgba(176, 213, 3, 0.12) 100%
+  );
+  backdrop-filter: saturate(140%) blur(16px);
+  -webkit-backdrop-filter: saturate(140%) blur(16px);
   color: var(--color-navy);
   font-family: var(--font-heading);
   font-weight: 600;
   line-height: 1.15;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.8),
+    0 4px 12px -6px rgba(1, 25, 88, 0.14);
   transition:
-    transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
-    background-color 0.22s ease,
-    border-color 0.22s ease,
-    box-shadow 0.26s ease;
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.26s ease,
+    border-color 0.24s ease,
+    box-shadow 0.28s ease;
+}
+
+.ios-shop-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0) 20%,
+    rgba(255, 255, 255, 0.55) 50%,
+    rgba(255, 255, 255, 0) 78%
+  );
+  transform: translateX(-130%);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
 }
 
 .ios-shop-btn:hover {
   transform: translateY(-1px);
-  background-color: rgba(176, 213, 3, 0.3);
-  border-color: rgba(1, 25, 88, 0.28);
-  box-shadow: 0 6px 16px -10px rgba(1, 25, 88, 0.2);
+  background: linear-gradient(
+    180deg,
+    rgba(176, 213, 3, 0.36) 0%,
+    rgba(176, 213, 3, 0.2) 100%
+  );
+  border-color: rgba(1, 25, 88, 0.32);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.9),
+    0 8px 18px -8px rgba(1, 25, 88, 0.2);
+}
+
+.ios-shop-btn:hover::before {
+  transform: translateX(130%);
 }
 
 .ios-shop-btn:active {
-  transform: scale(0.97);
+  transform: scale(0.965);
+}
+
+/* Tiny frosted glass icon buttons (slideshow prev/pause/next) */
+.glass-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 1.85rem;
+  width: 1.85rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(1, 25, 88, 0.16);
+  background: rgba(255, 254, 249, 0.56);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--color-navy);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.85);
+  transition:
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.glass-icon-btn:hover {
+  background: rgba(176, 213, 3, 0.22);
+  border-color: rgba(1, 25, 88, 0.34);
+  transform: translateY(-1px);
+}
+
+.glass-icon-btn:active {
+  transform: scale(0.92);
+}
+
+/* Subtle vintage spotlight glow inside blueprint backdrops */
+.backdrop-spotlight {
+  background: radial-gradient(
+    ellipse 72% 68% at 48% 46%,
+    rgba(252, 251, 246, 0.68) 0%,
+    rgba(246, 244, 236, 0.24) 60%,
+    rgba(246, 244, 236, 0) 100%
+  );
 }
 
 .photo-placeholder {
@@ -270,30 +528,54 @@
 .reveal {
   opacity: 0;
   transition:
-    opacity 0.72s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.72s cubic-bezier(0.16, 1, 0.3, 1);
+    opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: opacity, transform;
 }
 
 .reveal-up {
-  transform: translate3d(0, 22px, 0) scale(0.99);
+  transform: translate3d(0, 20px, 0) scale(0.992);
 }
 
 .reveal-left {
-  transform: translate3d(-22px, 0, 0);
+  transform: translate3d(-20px, 0, 0);
 }
 
 .reveal-right {
-  transform: translate3d(22px, 0, 0);
+  transform: translate3d(20px, 0, 0);
 }
 
 .reveal-scale {
-  transform: scale(0.97);
+  transform: scale(0.975);
 }
 
 .reveal-in {
   opacity: 1;
   transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Subtle mount entrance for first-impression hero elements */
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-rise-1 {
+  animation: hero-rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-rise-2 {
+  animation: hero-rise 0.65s 0.08s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-rise-3 {
+  animation: hero-rise 0.7s 0.16s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* ---------- Slideshow & Stage Transitions ---------- */
@@ -302,13 +584,13 @@
     transform: scale(1) translate3d(0, 0, 0);
   }
   to {
-    transform: scale(1.06) translate3d(-1%, -1%, 0);
+    transform: scale(1.055) translate3d(-0.8%, -0.8%, 0);
   }
 }
 
 @keyframes kb-zoom-out {
   from {
-    transform: scale(1.06) translate3d(1%, 0, 0);
+    transform: scale(1.055) translate3d(0.8%, 0, 0);
   }
   to {
     transform: scale(1) translate3d(0, 0, 0);
@@ -317,19 +599,19 @@
 
 @keyframes kb-pan-right {
   from {
-    transform: scale(1.04) translate3d(-2%, 0, 0);
+    transform: scale(1.04) translate3d(-1.5%, 0, 0);
   }
   to {
-    transform: scale(1.04) translate3d(2%, -1%, 0);
+    transform: scale(1.04) translate3d(1.5%, -0.6%, 0);
   }
 }
 
 @keyframes kb-pan-left {
   from {
-    transform: scale(1.04) translate3d(2%, 0, 0);
+    transform: scale(1.04) translate3d(1.5%, 0, 0);
   }
   to {
-    transform: scale(1.04) translate3d(-2%, -1%, 0);
+    transform: scale(1.04) translate3d(-1.5%, -0.6%, 0);
   }
 }
 
@@ -376,7 +658,7 @@
 }
 
 .stage-fade-in {
-  animation: stage-fade 0.36s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: stage-fade 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 /* Custom range slider for DifferenceShowcase */
@@ -385,7 +667,7 @@
   appearance: none;
   height: 6px;
   border-radius: 9999px;
-  background: rgba(1, 25, 88, 0.18);
+  background: rgba(1, 25, 88, 0.16);
   cursor: pointer;
 }
 
@@ -395,7 +677,7 @@
   height: 20px;
   width: 20px;
   border-radius: 9999px;
-  background: var(--color-navy);
+  background: rgba(1, 25, 88, 0.92);
   border: 2px solid var(--color-lime);
   box-shadow: 0 2px 6px rgba(1, 25, 88, 0.22);
   transition: transform 0.2s ease;
@@ -409,7 +691,7 @@
   height: 20px;
   width: 20px;
   border-radius: 9999px;
-  background: var(--color-navy);
+  background: rgba(1, 25, 88, 0.92);
   border: 2px solid var(--color-lime);
   box-shadow: 0 2px 6px rgba(1, 25, 88, 0.22);
 }
@@ -593,12 +875,19 @@
   html {
     scroll-behavior: auto;
   }
-  .reveal {
+  .reveal,
+  .hero-rise-1,
+  .hero-rise-2,
+  .hero-rise-3 {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
+    animation: none !important;
   }
-  .ios-gloss-card::after {
+  .ios-gloss-card::after,
+  .btn::before,
+  .ios-shop-btn::before,
+  .glass-sheen::before {
     display: none !important;
   }
   .ken-burns-zoom-in,

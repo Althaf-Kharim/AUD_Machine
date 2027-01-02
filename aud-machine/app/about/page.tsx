@@ -25,8 +25,9 @@ const scopeItems = [
 export default function AboutPage() {
   return (
     <>
-      <section className="bg-haze">
-        <div className="aud-shell py-16">
+      <DomainBackdrop domain="all" surface="ivory" className="border-b border-navy/10">
+        <section className="bg-transparent">
+          <div className="aud-shell py-16">
           <h1 className="text-3xl sm:text-5xl">About {site.name}</h1>
           <p className="mt-5 max-w-2xl text-lg">
             {site.fullName} is a STEM education, laboratory and innovation
@@ -45,8 +46,9 @@ export default function AboutPage() {
               Book a consultation
             </Link>
           </div>
-        </div>
-      </section>
+          </div>
+        </section>
+      </DomainBackdrop>
 
       <DomainBackdrop domain="all" surface="ivory">
         <PageVisualBand

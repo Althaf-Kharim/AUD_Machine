@@ -38,8 +38,9 @@ const faqs = [
 export default function CompositeSkillLab() {
   return (
     <>
-      <section className="bg-haze">
-        <div className="aud-shell py-16">
+      <DomainBackdrop domain="csl" surface="ivory" className="border-b border-navy/10">
+        <section className="bg-transparent">
+          <div className="aud-shell py-16">
           <h1 className="text-3xl sm:text-5xl">Composite Skill Lab setup for CBSE schools</h1>
           <p className="mt-5 max-w-2xl text-lg">
             We help schools plan, equip and run a lab that meets CBSE’s
@@ -49,8 +50,9 @@ export default function CompositeSkillLab() {
           <Link href="/contact" className="btn btn-primary mt-8">
             Book a consultation
           </Link>
-        </div>
-      </section>
+          </div>
+        </section>
+      </DomainBackdrop>
 
       <DomainBackdrop domain="csl" surface="ivory">
         <PageVisualBand
