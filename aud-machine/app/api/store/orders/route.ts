@@ -1,4 +1,4 @@
-import { NextResponse } from "next/server";
+﻿import { NextResponse } from "next/server";
 import { generateStoreRef, validateRetailOrderItems } from "@/lib/store/orders";
 
 export async function GET(request: Request) {
