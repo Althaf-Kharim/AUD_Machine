@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import PageVisualBand from "@/components/PageVisualBand";
 import { bands } from "@/lib/curriculum";
 
 export const metadata: Metadata = {
@@ -32,6 +33,13 @@ export default function CurriculumPage() {
           </ul>
         </div>
       </section>
+
+      <PageVisualBand
+        mediaIds={["block-city-build", "collaborative-blocks-table"]}
+        eyebrow="Hands-on progression"
+        heading="Foundational building before advanced systems"
+        tone="haze"
+      />
 
       <div className="mx-auto max-w-4xl space-y-16 px-4 py-16 sm:px-6">
         {bands.map((b) => (

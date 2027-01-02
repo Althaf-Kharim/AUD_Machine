@@ -1,5 +1,6 @@
 import Hero from "@/components/home/Hero";
 import Pillars from "@/components/home/Pillars";
+import ProgramDataStrip from "@/components/ProgramDataStrip";
 import Labs from "@/components/home/Labs";
 import DifferenceShowcase from "@/components/home/DifferenceShowcase";
 import LabReel from "@/components/home/LabReel";
@@ -15,6 +16,9 @@ export default function Home() {
       <Hero />
       <ScrollReveal>
         <Pillars />
+      </ScrollReveal>
+      <ScrollReveal>
+        <ProgramDataStrip tone="haze" />
       </ScrollReveal>
       <ScrollReveal>
         <DifferenceShowcase />

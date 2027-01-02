@@ -1,20 +1,41 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
-import {
-  heroSlides,
-  reelCategories,
-  type ReelCategory,
-  type ShowcaseSlide,
-} from "@/lib/showcase";
+import { mediaLibrary, type MediaItem } from "@/lib/media";
+
+// Curated 6-item teaser on the homepage so visuals stay spread cleanly across pages.
+// Visitors can explore all 14 unbranded visuals + verified data on /gallery.
+const homeReelIds = [
+  "stem-lab-hero-angle",
+  "robotics-sensor-build",
+  "block-city-build",
+  "instructor-4wd-bench",
+  "modular-rover-kit",
+  "drone-controller-build",
+];
+
+const teaserCategories = [
+  "All",
+  "Lab Spaces",
+  "Robotics & Sensors",
+  "Early STEM & Blocks",
+  "Prototypes",
+  "Drone Club",
+  "Teacher Prep",
+] as const;
+
+type TeaserCategory = (typeof teaserCategories)[number];
 
 export default function LabReel({
-  items = heroSlides,
+  items = homeReelIds
+    .map((id) => mediaLibrary.find((m) => m.id === id))
+    .filter((m): m is MediaItem => Boolean(m)),
 }: {
-  items?: ShowcaseSlide[];
+  items?: MediaItem[];
 }) {
-  const [category, setCategory] = useState<ReelCategory>("All");
+  const [category, setCategory] = useState<TeaserCategory>("All");
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
   const [failedSrcs, setFailedSrcs] = useState<Record<string, boolean>>({});
 
@@ -55,46 +76,53 @@ export default function LabReel({
               Inside the workbench
             </p>
             <h2 className="mt-2 text-3xl text-white sm:text-4xl">
-              Hardware, circuits &amp; builds in motion
+              Labs, builds &amp; sessions across every grade
             </h2>
             <p className="mt-3 text-lg text-white/80">
-              Unbranded close-ups from robotics, drones, prototyping, and coding
-              sessions. Click any card to inspect it full screen.
+              Unbranded highlights from our lab zones, foundational activities,
+              robotics prototypes, drone builds, and educator prep.
             </p>
           </div>
 
-          <div
-            role="group"
-            aria-label="Filter lab gallery by category"
-            className="flex flex-wrap gap-2"
-          >
-            {reelCategories.map((cat) => {
-              const selected = cat === category;
-              return (
-                <button
-                  key={cat}
-                  type="button"
-                  aria-pressed={selected}
-                  onClick={() => {
-                    setCategory(cat);
-                    setLightboxIdx(null);
-                  }}
-                  className={`rounded-lg border-2 px-3 py-1.5 text-sm font-semibold transition ${
-                    selected
-                      ? "border-lime bg-lime text-navy"
-                      : "border-white/30 bg-transparent text-white hover:border-lime hover:text-lime"
-                  }`}
-                >
-                  {cat}
-                </button>
-              );
-            })}
-          </div>
+          <Link href="/gallery" className="btn btn-lime-on-dark shrink-0">
+            View all {mediaLibrary.length} visuals &amp; data
+          </Link>
+        </div>
+
+        <div
+          role="group"
+          aria-label="Filter homepage highlights"
+          className="mt-7 flex flex-wrap gap-2"
+        >
+          {teaserCategories.map((cat) => {
+            const selected = cat === category;
+            return (
+              <button
+                key={cat}
+                type="button"
+                aria-pressed={selected}
+                onClick={() => {
+                  setCategory(cat);
+                  setLightboxIdx(null);
+                }}
+                className={`rounded-lg border-2 px-3 py-1.5 text-sm font-semibold transition ${
+                  selected
+                    ? "border-lime bg-lime text-navy"
+                    : "border-white/30 bg-transparent text-white hover:border-lime hover:text-lime"
+                }`}
+              >
+                {cat}
+              </button>
+            );
+          })}
         </div>
 
         <p aria-live="polite" className="mt-4 text-xs text-white/70">
-          Showing {visible.length} {visible.length === 1 ? "item" : "items"}
-          {category !== "All" ? ` in ${category}` : ""}
+          Showing {visible.length} {visible.length === 1 ? "highlight" : "highlights"}
+          {category !== "All" ? ` in ${category}` : ""} · Full archive on{" "}
+          <Link href="/gallery" className="underline hover:text-lime">
+            /gallery
+          </Link>
         </p>
 
         <ul className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -108,20 +136,7 @@ export default function LabReel({
                   className="group block w-full overflow-hidden rounded-xl border-2 border-white/20 bg-white/5 text-left transition duration-300 hover:-translate-y-1 hover:border-lime hover:shadow-[0_10px_28px_rgb(0_0_0/0.35)]"
                 >
                   <div className="relative aspect-[4/3] overflow-hidden bg-navy">
-                    {!missing && item.type === "video" ? (
-                      <video
-                        src={item.src}
-                        poster={item.poster}
-                        muted
-                        loop
-                        playsInline
-                        autoPlay
-                        onError={() =>
-                          setFailedSrcs((prev) => ({ ...prev, [item.src]: true }))
-                        }
-                        className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                      />
-                    ) : !missing ? (
+                    {!missing ? (
                       <Image
                         src={item.src}
                         alt={item.alt}
@@ -140,7 +155,7 @@ export default function LabReel({
                       </div>
                     )}
                     <span className="absolute left-2.5 top-2.5 rounded bg-navy/85 px-2 py-0.5 font-heading text-[11px] font-bold uppercase tracking-wider text-lime backdrop-blur-sm">
-                      {item.type === "video" ? "Clip" : item.category}
+                      {item.category}
                     </span>
                     <span className="absolute bottom-2.5 right-2.5 rounded bg-white/90 px-2 py-0.5 text-[11px] font-medium text-navy">
                       {item.visualNote}
@@ -162,7 +177,6 @@ export default function LabReel({
         </ul>
       </div>
 
-      {/* Lightbox Modal */}
       {activeItem && lightboxIdx !== null && (
         <div
           role="dialog"
@@ -175,25 +189,14 @@ export default function LabReel({
             className="relative w-full max-w-4xl overflow-hidden rounded-xl border-2 border-lime bg-navy shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="relative aspect-[4/3] w-full bg-black">
-              {activeItem.type === "video" ? (
-                <video
-                  src={activeItem.src}
-                  poster={activeItem.poster}
-                  controls
-                  autoPlay
-                  playsInline
-                  className="h-full w-full object-contain"
-                />
-              ) : (
-                <Image
-                  src={activeItem.src}
-                  alt={activeItem.alt}
-                  fill
-                  sizes="90vw"
-                  className="object-contain"
-                />
-              )}
+            <div className="relative aspect-[16/10] w-full bg-black">
+              <Image
+                src={activeItem.src}
+                alt={activeItem.alt}
+                fill
+                sizes="90vw"
+                className="object-contain"
+              />
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/15 p-4 sm:p-5">

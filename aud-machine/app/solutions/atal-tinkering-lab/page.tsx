@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import PageVisualBand from "@/components/PageVisualBand";
 
 export const metadata: Metadata = {
   title: "Atal Tinkering Lab setup and support",
@@ -62,6 +63,13 @@ export default function AtalTinkeringLabPage() {
           </div>
         </div>
       </section>
+
+      <PageVisualBand
+        mediaIds={["stem-lab-3d-zone", "modular-rover-kit"]}
+        eyebrow="Tinkering zone"
+        heading="3D printing, tools & modular builds"
+        tone="haze"
+      />
 
       <div className="mx-auto max-w-4xl space-y-16 px-4 py-16 sm:px-6">
         <section>

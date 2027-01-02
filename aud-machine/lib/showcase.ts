@@ -16,7 +16,7 @@ export type ShowcaseSlide = {
   src: string; // e.g. "/images/photos/hero-lab.png" or "/videos/demo.mp4"
   poster?: string; // used when type === "video"
   alt: string;
-  visualNote: "Illustrative visual" | "Enhanced hardware view" | "Real clip";
+  visualNote: "Illustrative visual" | "Enhanced hardware view" | "Enhanced lab view" | "Real clip";
   motion: "zoom-in" | "pan-right" | "zoom-out" | "pan-left";
 };
 
@@ -27,9 +27,9 @@ export const heroSlides: ShowcaseSlide[] = [
     subtitle: "Arduino, sensors, prototyping cars, and 3D-printing zones under one roof",
     category: "Lab Setup",
     type: "image",
-    src: "/images/photos/hero-lab.png",
-    alt: "Bright school STEM and robotics lab workbench with Arduino, ultrasonic sensor, servo, acrylic robot car, and 3D printer",
-    visualNote: "Illustrative visual",
+    src: "/images/photos/stem-lab-hero-angle.png",
+    alt: "Wide diagonal view of a modern STEM lab with blue feature wall, lightbulb wheel, tool pegboard, illuminated cabinet, humanoid robot, and drone on dark workbenches",
+    visualNote: "Enhanced lab view",
     motion: "zoom-in",
   },
   {

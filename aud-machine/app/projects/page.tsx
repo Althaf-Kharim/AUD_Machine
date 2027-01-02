@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import PageVisualBand from "@/components/PageVisualBand";
 import ProjectsBrowser from "@/components/ProjectsBrowser";
 
 export const metadata: Metadata = {
@@ -30,6 +31,13 @@ export default function ProjectsPage() {
           </div>
         </div>
       </section>
+
+      <PageVisualBand
+        mediaIds={["modular-rover-kit", "drone-controller-build"]}
+        eyebrow="Prototype snapshots"
+        heading="Hardware builds across grades"
+        tone="haze"
+      />
 
       <div className="mx-auto max-w-5xl space-y-16 px-4 py-16 sm:px-6">
         <ProjectsBrowser />

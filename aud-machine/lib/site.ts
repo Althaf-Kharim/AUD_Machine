@@ -55,6 +55,7 @@ export const nav: NavItem[] = [
     ],
   },
   { label: "Projects", href: "/projects" },
+  { label: "Gallery", href: "/gallery" },
 ];
 
 export const cta = { label: "Book a consultation", href: "/contact" };
@@ -64,6 +65,7 @@ export const footerLinks = {
     { label: "About us", href: "/about" },
     { label: "Curriculum", href: "/curriculum" },
     { label: "Projects", href: "/projects" },
+    { label: "Gallery", href: "/gallery" },
     { label: "Contact", href: "/contact" },
   ],
   legal: [

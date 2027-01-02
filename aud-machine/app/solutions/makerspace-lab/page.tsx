@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import PageVisualBand from "@/components/PageVisualBand";
 
 export const metadata: Metadata = {
   title: "Makerspace Lab",
@@ -47,6 +48,13 @@ export default function MakerspaceLabPage() {
           </div>
         </div>
       </section>
+
+      <PageVisualBand
+        mediaIds={["stem-lab-smart-display", "block-city-build"]}
+        eyebrow="Design & build"
+        heading="From collaborative blocks to open prototyping"
+        tone="haze"
+      />
 
       <div className="mx-auto max-w-4xl space-y-16 px-4 py-16 sm:px-6">
         <section>

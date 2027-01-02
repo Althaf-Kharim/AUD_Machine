@@ -13,6 +13,7 @@ const liveRoutes = [
   "/how-we-work",
   "/teacher-training",
   "/projects",
+  "/gallery",
   "/contact",
   "/privacy",
   "/terms",

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import PageVisualBand from "@/components/PageVisualBand";
+import ProgramDataStrip from "@/components/ProgramDataStrip";
 import { pillars } from "@/lib/content";
 import { differences } from "@/lib/home";
 import { site } from "@/lib/site";
@@ -44,6 +46,15 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      <PageVisualBand
+        mediaIds={["stem-lab-hero-angle", "instructor-4wd-bench"]}
+        eyebrow="Who we are"
+        heading="Spaces, equipment & educator prep"
+        tone="haze"
+      />
+
+      <ProgramDataStrip tone="light" showBreakdown />
 
       <div className="mx-auto max-w-4xl space-y-16 px-4 py-16 sm:px-6">
         <section>

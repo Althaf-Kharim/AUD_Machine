@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import PageVisualBand from "@/components/PageVisualBand";
 import { fiveE } from "@/lib/content";
 import { journey } from "@/lib/home";
 
@@ -39,6 +40,13 @@ export default function HowWeWorkPage() {
           </div>
         </div>
       </section>
+
+      <PageVisualBand
+        mediaIds={["stem-lab-3d-zone", "collaborative-blocks-table"]}
+        eyebrow="From setup to sessions"
+        heading="Structured spaces for every age group"
+        tone="haze"
+      />
 
       <div className="mx-auto max-w-4xl space-y-16 px-4 py-16 sm:px-6">
         <section>

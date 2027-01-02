@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import PageVisualBand from "@/components/PageVisualBand";
 
 export const metadata: Metadata = {
   title: "Composite Skill Lab setup for CBSE schools",
@@ -48,6 +49,13 @@ export default function CompositeSkillLab() {
           </Link>
         </div>
       </section>
+
+      <PageVisualBand
+        mediaIds={["stem-lab-wide", "stem-lab-smart-display"]}
+        eyebrow="Lab layout"
+        heading="Inside a multi-zone skill lab"
+        tone="haze"
+      />
 
       <div className="mx-auto max-w-4xl space-y-16 px-4 py-16 sm:px-6">
         <section>

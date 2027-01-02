@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import PageVisualBand from "@/components/PageVisualBand";
 import { fiveE } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -53,6 +54,13 @@ export default function TeacherTrainingPage() {
           </div>
         </div>
       </section>
+
+      <PageVisualBand
+        mediaIds={["instructor-4wd-bench", "coding-led-breadboard"]}
+        eyebrow="Educator enablement"
+        heading="Hands-on prep before classroom delivery"
+        tone="haze"
+      />
 
       <div className="mx-auto max-w-4xl space-y-16 px-4 py-16 sm:px-6">
         <section>

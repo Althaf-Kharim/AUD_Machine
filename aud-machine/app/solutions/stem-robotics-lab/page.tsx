@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import PageVisualBand from "@/components/PageVisualBand";
 import { bands } from "@/lib/curriculum";
 
 export const metadata: Metadata = {
@@ -48,6 +49,13 @@ export default function StemRoboticsLabPage() {
           </div>
         </div>
       </section>
+
+      <PageVisualBand
+        mediaIds={["robotics-sensor-build", "stem-lab-hero-angle"]}
+        eyebrow="Robotics & sensors"
+        heading="Real circuits inside a full lab setup"
+        tone="haze"
+      />
 
       <div className="mx-auto max-w-4xl space-y-16 px-4 py-16 sm:px-6">
         <section>
