@@ -229,7 +229,7 @@ export default function StorefrontClient({
             >
               All Categories ({products.length})
             </button>
-            {categories.map((cat) => {
+            {categories.filter((c) => (c.count ?? c.product_count ?? 1) > 0 || c.slug === "all").map((cat) => {
               const active = selectedCategoryId === cat.id;
               return (
                 <button
@@ -267,7 +267,7 @@ export default function StorefrontClient({
               >
                 All
               </button>
-              {activeCategory.subcategories.map((sub) => (
+              {activeCategory.subcategories.filter((c) => (c.count ?? c.product_count ?? 1) > 0 || c.slug === "all").map((sub) => (
                 <button
                   key={sub.id}
                   type="button"
