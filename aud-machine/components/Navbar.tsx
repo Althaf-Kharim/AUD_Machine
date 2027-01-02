@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import Logo from "./Logo";
 import { site } from "@/lib/site";
 
@@ -29,7 +29,7 @@ const centerLinks = [
   { label: "Contact", href: "/contact" },
 ];
 
-export default function Navbar() {
+function NavbarInner() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [solutionsOpen, setSolutionsOpen] = useState(false);
@@ -165,7 +165,7 @@ export default function Navbar() {
           <Logo layout="horizontal" className="h-7 w-auto sm:h-8" priority />
         </Link>
 
-        {/* Center: Floating vintage-glass pill dock with gliding indicator (shows cleanly from lg:1024px so 125% zoom laptops keep it!) */}
+        {/* Center: Floating vintage-glass pill dock with gliding indicator */}
         <nav
           ref={dockRef}
           aria-label="Main navigation"
@@ -369,11 +369,27 @@ export default function Navbar() {
             className="glass-icon-btn h-9 w-9"
           >
             {mobileOpen ? (
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round">
+              <svg
+                viewBox="0 0 24 24"
+                width="18"
+                height="18"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.1"
+                strokeLinecap="round"
+              >
                 <path d="M6 6l12 12M18 6L6 18" />
               </svg>
             ) : (
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round">
+              <svg
+                viewBox="0 0 24 24"
+                width="18"
+                height="18"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.1"
+                strokeLinecap="round"
+              >
                 <path d="M4 7h16M4 12h16M4 17h16" />
               </svg>
             )}
@@ -418,7 +434,9 @@ export default function Navbar() {
                         href={sub.href}
                         onClick={() => setMobileOpen(false)}
                         className={`block rounded-lg px-3 py-1.5 text-sm font-medium ${
-                          pathname === sub.href ? "bg-haze font-semibold text-navy" : "text-navy/85 hover:bg-white/70"
+                          pathname === sub.href
+                            ? "bg-haze font-semibold text-navy"
+                            : "text-navy/85 hover:bg-white/70"
                         }`}
                       >
                         {sub.label}
@@ -438,7 +456,9 @@ export default function Navbar() {
                         href={sub.href}
                         onClick={() => setMobileOpen(false)}
                         className={`block rounded-lg px-3 py-1.5 text-sm font-medium ${
-                          pathname === sub.href ? "bg-haze font-semibold text-navy" : "text-navy/85 hover:bg-white/70"
+                          pathname === sub.href
+                            ? "bg-haze font-semibold text-navy"
+                            : "text-navy/85 hover:bg-white/70"
                         }`}
                       >
                         {sub.label}
@@ -449,13 +469,20 @@ export default function Navbar() {
               </div>
             </div>
 
-            <div className="grid gap-2.5 sm:grid-cols-2">
+            <div className="grid gap-2.5 sm:grid-cols-3">
               <Link
                 href="/shop"
                 onClick={() => setMobileOpen(false)}
                 className="ios-shop-btn py-2.5 text-sm"
               >
-                <span>Shop Now (Hardware Store)</span>
+                <span>Shop Now</span>
+              </Link>
+              <Link
+                href="/shop/account"
+                onClick={() => setMobileOpen(false)}
+                className="btn btn-outline py-2.5 text-sm"
+              >
+                <span>Account</span>
               </Link>
               <Link
                 href="/contact"
@@ -469,5 +496,13 @@ export default function Navbar() {
         </div>
       )}
     </header>
+  );
+}
+
+export default function Navbar() {
+  return (
+    <Suspense fallback={<header className="ios-glass-nav sticky top-0 z-40 h-[68px]" />}>
+      <NavbarInner />
+    </Suspense>
   );
 }
