@@ -1,0 +1,20 @@
+AUD Machine Storefront — Pack S5 (Checkout & BOM Quote UI Client)
+Target repo: C:\Users\Asus\Desktop\AUD_Machine\aud-machine (branch: feat/aud-shop)
+
+Contents:
+1. S5-INSTRUCTIONS.txt
+2. lib/store/checkout-client.ts
+   - Typed fetch wrappers: submitRetailOrder() and submitBomQuote()
+3. components/shop/QuoteSubmitPanel.tsx
+   - Drop-in form component for the BOM quote drawer (Organization, Contact, Email, Phone, Notes + Submit button + Quote Ref confirmation)
+4. components/shop/OrderSubmitPanel.tsx
+   - Drop-in checkout summary panel for retail cart items (blocks zero-price / quote-only items client-side too, posts to /api/store/orders, shows Order Ref confirmation)
+
+How to apply:
+1. Extract this zip into C:\Users\Asus\Desktop\AUD_Machine\aud-machine
+2. Import <QuoteSubmitPanel items={quoteList} onSuccess={clearQuote} /> inside your Quote Drawer in StorefrontClient.tsx
+3. Import <OrderSubmitPanel items={cart} onSuccess={clearCart} /> inside your Cart Drawer in StorefrontClient.tsx
+4. Run:
+   npx tsc --noEmit
+   npm run lint
+   npm run build
