@@ -1,0 +1,23 @@
+AUD Machine Storefront — Pack S4 (Cart, Orders, Quotes & Account Polish)
+Target repo: C:\Users\Asus\Desktop\AUD_Machine\aud-machine (branch: feat/aud-shop)
+
+Contents:
+1. S4-INSTRUCTIONS.txt
+2. supabase/migrations/20270102_store_s4_orders_quotes.sql
+   - Creates store_orders, store_order_items, store_quotes, store_quote_items with RLS & indexes.
+3. lib/store/orders.ts
+   - Shared types, INR calculation helpers, and validation for retail orders & BOM quotes.
+4. app/api/store/orders/route.ts
+   - GET (list orders for current user/session) & POST (strict retail validation, blocks quote_only/zero-price items, inserts to Supabase when configured or returns validated payload).
+5. app/api/store/quotes/route.ts
+   - GET (list BOM quotes) & POST (validates quote items, inserts to Supabase when configured or returns validated payload).
+6. components/shop/StorefrontClient-s4-patch.notes.md
+   - Safe TypeScript-compatible snippet to hide zero-count category pills using a computed product count map (no TS2339 on CategoryNode/StoreCategory) + sticky navbar clearance.
+
+How to apply:
+1. Extract this zip into the root of `aud-machine` (overwrite/merge `app/api/store/orders/route.ts` and `app/api/store/quotes/route.ts`).
+2. Run the SQL migration in Supabase SQL Editor if you want DB persistence enabled.
+3. Run:
+   npx tsc --noEmit
+   npm run lint
+   npm run build
