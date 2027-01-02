@@ -119,3 +119,103 @@
     transition: none;
   }
 }
+
+/* ---------- Step 10: Scroll reveals, Ken Burns slideshow & interactive controls ---------- */
+.reveal {
+  opacity: 0;
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.reveal-up { transform: translateY(22px); }
+.reveal-left { transform: translateX(-22px); }
+.reveal-right { transform: translateX(22px); }
+.reveal-scale { transform: scale(0.97); }
+.reveal-in {
+  opacity: 1;
+  transform: translate(0, 0) scale(1);
+}
+
+@keyframes kb-zoom-in {
+  from { transform: scale(1) translate3d(0, 0, 0); }
+  to { transform: scale(1.08) translate3d(-1%, -1%, 0); }
+}
+@keyframes kb-zoom-out {
+  from { transform: scale(1.08) translate3d(1%, 0, 0); }
+  to { transform: scale(1) translate3d(0, 0, 0); }
+}
+@keyframes kb-pan-right {
+  from { transform: scale(1.06) translate3d(-2%, 0, 0); }
+  to { transform: scale(1.06) translate3d(2%, -1%, 0); }
+}
+@keyframes kb-pan-left {
+  from { transform: scale(1.06) translate3d(2%, 0, 0); }
+  to { transform: scale(1.06) translate3d(-2%, -1%, 0); }
+}
+
+.ken-burns-zoom-in { animation: kb-zoom-in 6.2s ease-out forwards; }
+.ken-burns-zoom-out { animation: kb-zoom-out 6.2s ease-out forwards; }
+.ken-burns-pan-right { animation: kb-pan-right 6.2s ease-out forwards; }
+.ken-burns-pan-left { animation: kb-pan-left 6.2s ease-out forwards; }
+
+@keyframes slide-progress {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+.slide-progress-anim {
+  animation-name: slide-progress;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+@keyframes stage-fade {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.stage-fade-in {
+  animation: stage-fade 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Custom range slider for DifferenceShowcase */
+.aud-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px;
+  border-radius: 9999px;
+  background: var(--color-navy);
+  cursor: pointer;
+}
+.aud-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 20px;
+  width: 20px;
+  border-radius: 9999px;
+  background: var(--color-lime);
+  border: 2px solid var(--color-navy);
+  box-shadow: 0 2px 0 0 var(--color-navy);
+}
+.aud-range::-moz-range-thumb {
+  height: 20px;
+  width: 20px;
+  border-radius: 9999px;
+  background: var(--color-lime);
+  border: 2px solid var(--color-navy);
+  box-shadow: 0 2px 0 0 var(--color-navy);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .ken-burns-zoom-in,
+  .ken-burns-zoom-out,
+  .ken-burns-pan-right,
+  .ken-burns-pan-left,
+  .slide-progress-anim,
+  .stage-fade-in {
+    animation: none !important;
+  }
+}

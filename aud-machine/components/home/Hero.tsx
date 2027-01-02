@@ -1,14 +1,17 @@
 import Link from "next/link";
 import CircuitArt from "./CircuitArt";
-import SiteImage from "@/components/SiteImage";
+import HeroShowcase from "./HeroShowcase";
 import { site } from "@/lib/site";
 
 export default function Hero() {
   return (
     <section className="overflow-hidden">
-      <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-14 sm:px-6 lg:grid-cols-2 lg:py-24">
-        <div>
-          <h1 className="text-3xl leading-tight sm:text-4xl lg:text-5xl">
+      <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-14 sm:px-6 lg:grid-cols-12 lg:py-20">
+        <div className="lg:col-span-5">
+          <p className="inline-block rounded-md border-2 border-navy bg-lime px-3 py-1 font-heading text-xs font-bold uppercase tracking-wider text-navy">
+            K-12 STEM &amp; Innovation Partner
+          </p>
+          <h1 className="mt-5 text-3xl leading-tight sm:text-4xl lg:text-5xl">
             STEM labs, curriculum and teacher training for K-12 schools
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed">
@@ -26,14 +29,12 @@ export default function Hero() {
           <p className="mt-8 font-heading font-semibold text-steel">{site.tagline}</p>
         </div>
 
-        <div className="relative mx-auto aspect-[7/6] w-full max-w-xl lg:max-w-none">
-          <CircuitArt />
-          <div className="absolute right-2 top-0 w-[78%]">
-            <SiteImage
-              name="hero"
-              alt="Placeholder photo for students working on a STEM project"
-              className="aspect-[4/3]"
-            />
+        <div className="relative mx-auto w-full max-w-2xl lg:col-span-7 lg:max-w-none">
+          <div className="pointer-events-none hidden sm:block">
+            <CircuitArt />
+          </div>
+          <div className="relative z-10 sm:p-5">
+            <HeroShowcase />
           </div>
         </div>
       </div>
