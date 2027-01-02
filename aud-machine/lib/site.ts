@@ -62,10 +62,12 @@ export const cta = { label: "Book a consultation", href: "/contact" };
 
 export const footerLinks = {
   company: [
-    { label: "About us", href: "/about" },
+    { label: "Home", href: "/" },
+    { label: "About", href: "/about" },
     { label: "Curriculum", href: "/curriculum" },
     { label: "Projects", href: "/projects" },
     { label: "Gallery", href: "/gallery" },
+    { label: "Shop Now", href: "/shop" },
     { label: "Contact", href: "/contact" },
   ],
   legal: [

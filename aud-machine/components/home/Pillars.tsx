@@ -14,11 +14,14 @@ export default function Pillars() {
           </p>
         </div>
 
-        <ul className="divide-y-2 divide-navy border-y-2 border-navy lg:col-span-7">
+        <ul className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
           {pillars.map((p) => (
-            <li key={p.title} className="py-6">
+            <li
+              key={p.title}
+              className="ios-gloss-card rounded-2xl border-2 border-navy p-6"
+            >
               <h3 className="text-xl sm:text-2xl">{p.title}</h3>
-              <p className="mt-2 max-w-xl text-lg text-navy/80">{p.text}</p>
+              <p className="mt-2 text-base text-navy/80">{p.text}</p>
             </li>
           ))}
         </ul>

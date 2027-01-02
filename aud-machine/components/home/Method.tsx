@@ -22,8 +22,10 @@ export default function Method() {
               <span className="absolute left-0 top-0 z-10 flex h-14 w-14 items-center justify-center rounded-full border-2 border-navy bg-cream font-heading text-xl md:h-14 md:w-14">
                 {i + 1}
               </span>
-              <h3 className="text-xl">{step.name}</h3>
-              <p className="mt-2 text-navy/80">{step.text}</p>
+              <div className="ios-gloss-card h-full rounded-2xl border-2 border-navy/15 p-4">
+                <h3 className="text-xl">{step.name}</h3>
+                <p className="mt-2 text-navy/80">{step.text}</p>
+              </div>
             </li>
           ))}
         </ol>

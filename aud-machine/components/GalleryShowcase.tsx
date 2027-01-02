@@ -45,24 +45,25 @@ export default function GalleryShowcase() {
 
   return (
     <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
-      {/* Filter bar */}
+      {/* Domain filter pills */}
       <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
         <div>
           <p className="font-heading text-xs font-bold uppercase tracking-widest text-steel">
-            Visual archive · unbranded views
+            Explore by domain
           </p>
-          <h2 className="mt-2 text-2xl sm:text-3xl">
-            Browse lab spaces, builds &amp; sessions
+          <h2 className="mt-1.5 text-2xl sm:text-3xl">
+            Lab spaces, hardware &amp; activity zones
           </h2>
           <p aria-live="polite" className="mt-1.5 text-sm text-ink/80">
-            Showing {visible.length} of {allMedia.length} visuals
-            {selected !== "All" ? ` in ${selected}` : ""}. Click any card to view full screen.
+            Showing {visible.length} {visible.length === 1 ? "visual" : "visuals"}
+            {selected !== "All" ? ` in ${selected}` : ""} · Select any card for
+            full-screen view.
           </p>
         </div>
 
         <div
           role="group"
-          aria-label="Filter gallery by zone or activity"
+          aria-label="Filter gallery by domain"
           className="flex flex-wrap gap-2"
         >
           {galleryCategories.map((cat) => {
@@ -76,10 +77,10 @@ export default function GalleryShowcase() {
                   setSelected(cat);
                   setLightboxIdx(null);
                 }}
-                className={`rounded-lg border-2 px-3 py-1.5 text-sm font-semibold transition ${
+                className={`ios-pill rounded-full border-2 px-3.5 py-1.5 text-sm font-semibold ${
                   activeBtn
-                    ? "border-navy bg-lime text-navy shadow-[2px_2px_0_0_var(--color-navy)]"
-                    : "border-navy/25 bg-white text-navy hover:border-navy"
+                    ? "border-navy bg-navy text-white shadow-sm"
+                    : "border-navy/20 bg-white text-navy hover:border-navy hover:bg-haze"
                 }`}
               >
                 {cat}
@@ -89,24 +90,26 @@ export default function GalleryShowcase() {
         </div>
       </div>
 
-      {/* Responsive masonry-feel grid: wide 16:9 lab shots span 2 columns on desktop when viewing All */}
+      {/* Glossy visual cards */}
       <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {visible.map((item, idx) => {
-          const isWideHero = selected === "All" && (idx === 0 || idx === 1) && item.aspect === "16:9";
+          const isWide =
+            selected === "All" && (idx === 0 || idx === 3) && item.aspect === "16:9";
           const isMissing = failed[item.src];
           return (
-            <li
-              key={item.id}
-              className={isWideHero ? "lg:col-span-2" : ""}
-            >
+            <li key={item.id} className={isWide ? "lg:col-span-2" : ""}>
               <button
                 type="button"
                 onClick={() => setLightboxIdx(idx)}
-                className="group flex h-full w-full flex-col overflow-hidden rounded-xl border-2 border-navy bg-white text-left transition duration-300 hover:-translate-y-1 hover:shadow-[5px_5px_0_0_var(--color-navy)]"
+                className="ios-gloss-card group flex h-full w-full flex-col rounded-2xl border-2 border-navy text-left"
               >
                 <div
                   className={`relative w-full overflow-hidden bg-haze ${
-                    isWideHero ? "aspect-[16/9]" : item.aspect === "16:9" ? "aspect-[16/10]" : "aspect-[4/3]"
+                    isWide
+                      ? "aspect-[16/9]"
+                      : item.aspect === "16:9"
+                        ? "aspect-[16/10]"
+                        : "aspect-[4/3]"
                   }`}
                 >
                   {!isMissing ? (
@@ -115,14 +118,14 @@ export default function GalleryShowcase() {
                       alt={item.alt}
                       fill
                       sizes={
-                        isWideHero
+                        isWide
                           ? "(min-width: 1024px) 62vw, 100vw"
                           : "(min-width: 1024px) 31vw, (min-width: 640px) 46vw, 100vw"
                       }
                       onError={() =>
                         setFailed((prev) => ({ ...prev, [item.src]: true }))
                       }
-                      className="object-cover transition duration-500 group-hover:scale-105"
+                      className="object-cover transition duration-700 ease-out group-hover:scale-105"
                     />
                   ) : (
                     <div className="photo-placeholder flex h-full w-full items-center justify-center p-4">
@@ -131,24 +134,22 @@ export default function GalleryShowcase() {
                       </span>
                     </div>
                   )}
-                  <span className="absolute left-3 top-3 rounded bg-navy/90 px-2.5 py-0.5 font-heading text-[11px] font-bold uppercase tracking-wider text-lime">
+
+                  <span className="absolute left-3 top-3 rounded-full border border-navy/20 bg-navy/90 px-3 py-0.5 font-heading text-[11px] font-bold uppercase tracking-wider text-lime backdrop-blur-md">
                     {item.category}
                   </span>
-                  <span className="absolute bottom-3 right-3 rounded bg-white/95 px-2 py-0.5 text-[11px] font-medium text-navy">
+                  <span className="absolute bottom-3 right-3 rounded-full bg-white/92 px-2.5 py-0.5 text-[11px] font-medium text-navy backdrop-blur-md">
                     {item.visualNote}
                   </span>
                 </div>
 
-                <div className="flex flex-1 flex-col justify-between p-4 sm:p-5">
+                <div className="flex flex-1 flex-col justify-between p-5">
                   <div>
                     <h3 className="text-lg text-navy group-hover:text-steel">
                       {item.title}
                     </h3>
-                    <p className="mt-1.5 text-sm text-ink">{item.caption}</p>
+                    <p className="mt-1.5 text-sm text-ink/85">{item.caption}</p>
                   </div>
-                  <p className="mt-4 text-xs font-semibold text-steel">
-                    Assigned to: {item.assignedPage}
-                  </p>
                 </div>
               </button>
             </li>
@@ -156,9 +157,9 @@ export default function GalleryShowcase() {
         })}
       </ul>
 
-      {/* Optional vertical clip card — stays hidden unless enabled in lib/media.ts */}
+      {/* Optional muted clip slot */}
       {optionalClip.enabled && (
-        <div className="mt-14 grid items-center gap-8 rounded-xl border-2 border-navy bg-navy p-6 text-white sm:p-10 md:grid-cols-[260px_1fr]">
+        <div className="mt-14 grid items-center gap-8 rounded-2xl border-2 border-navy bg-navy p-6 text-white sm:p-10 md:grid-cols-[260px_1fr]">
           <div className="mx-auto aspect-[9/16] w-full max-w-[260px] overflow-hidden rounded-xl border-2 border-lime bg-black">
             <video
               src={optionalClip.src}
@@ -181,18 +182,18 @@ export default function GalleryShowcase() {
         </div>
       )}
 
-      {/* Lightbox Modal */}
+      {/* Full-screen Lightbox */}
       {active && lightboxIdx !== null && (
         <div
           role="dialog"
           aria-modal="true"
           aria-label={active.title}
           onClick={close}
-          className="stage-fade-in fixed inset-0 z-50 flex items-center justify-center bg-navy/92 p-4 backdrop-blur-sm"
+          className="stage-fade-in fixed inset-0 z-50 flex items-center justify-center bg-navy/92 p-4 backdrop-blur-md"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-5xl overflow-hidden rounded-xl border-2 border-lime bg-navy shadow-2xl"
+            className="relative w-full max-w-5xl overflow-hidden rounded-2xl border-2 border-lime bg-navy shadow-2xl"
           >
             <div className="relative aspect-[16/10] w-full bg-black">
               <Image
@@ -206,21 +207,22 @@ export default function GalleryShowcase() {
             <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/15 p-4 sm:p-5">
               <div className="max-w-2xl">
                 <p className="font-heading text-xs font-bold uppercase tracking-wider text-lime">
-                  {active.category} · {active.visualNote} · {lightboxIdx + 1} / {visible.length}
+                  {active.category} · {active.visualNote} · {lightboxIdx + 1} /{" "}
+                  {visible.length}
                 </p>
                 <p className="mt-1 font-heading text-lg font-bold text-white">
                   {active.title}
                 </p>
                 <p className="text-sm text-white/80">{active.caption}</p>
+              </div>
+              <div className="flex items-center gap-2">
                 <Link
                   href={active.assignedHref}
                   onClick={close}
-                  className="mt-2 inline-block text-xs font-semibold text-lime underline"
+                  className="btn btn-outline-light px-3 py-1.5 text-sm"
                 >
-                  Open assigned page: {active.assignedPage} →
+                  See {active.assignedPage}
                 </Link>
-              </div>
-              <div className="flex items-center gap-2">
                 {visible.length > 1 && (
                   <>
                     <button

@@ -11,12 +11,12 @@ export default function Pathway() {
           STEM integration and SDG links.
         </p>
 
-        <ul className="mt-10 overflow-hidden rounded-xl border-2 border-navy bg-white">
+        <ul className="mt-10 grid gap-3">
           {gradeBands.map((g) => (
-            <li key={g.id} className="border-b-2 border-navy/15 last:border-b-0">
+            <li key={g.id}>
               <Link
                 href={`/curriculum#${g.id}`}
-                className="grid items-start gap-2 p-5 hover:bg-haze sm:grid-cols-[9rem_1fr] sm:gap-6"
+                className="ios-gloss-card grid items-start gap-2 rounded-2xl border-2 border-navy p-5 sm:grid-cols-[9rem_1fr] sm:gap-6"
               >
                 <span className="w-fit rounded-md bg-lime px-3 py-1 font-heading font-bold text-navy">
                   {g.label}

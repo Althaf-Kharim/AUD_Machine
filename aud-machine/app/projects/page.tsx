@@ -3,67 +3,104 @@ import Link from "next/link";
 import DomainBackdrop from "@/components/DomainBackdrop";
 import DomainMotionGraphic from "@/components/DomainMotionGraphic";
 import PageVisualBand from "@/components/PageVisualBand";
-import ProjectsBrowser from "@/components/ProjectsBrowser";
+import ScrollReveal from "@/components/ScrollReveal";
+import { getCurriculumStats } from "@/lib/program-stats";
 
 export const metadata: Metadata = {
-  title: "Student projects",
+  title: "Student build domains & prototypes",
   description:
-    "Browse all 90 verified projects from AUD Machine's AY 2027–28 curriculum, filterable by grade band and STEM subject.",
+    "See the engineering, robotics, IoT, drone, and AI domains students build across Grades 1 to 10 with AUD Machine.",
 };
 
+const domainTracks = [
+  {
+    tag: "Mechanics & Structures",
+    title: "Everyday Machines & Working Models",
+    summary:
+      "Bridges, pulleys, gear trains, and balanced rovers that turn textbook physics into tangible motion.",
+  },
+  {
+    tag: "Electronics & Sensors",
+    title: "Interactive Circuits & Control",
+    summary:
+      "Breadboard prototyping with ultrasonic, light, moisture, and temperature sensors driving real actuators.",
+  },
+  {
+    tag: "Autonomous Rovers & Drones",
+    title: "Mobile Robotics & Flight Frames",
+    summary:
+      "Four-wheel drive bases, obstacle-avoidance logic, and introductory quadcopter frame & controller builds.",
+  },
+  {
+    tag: "IoT & Applied AI",
+    title: "Connected Sensing & Computer Vision",
+    summary:
+      "Environmental telemetry stations, Python data logging, and webcam-based gesture recognition experiments.",
+  },
+];
+
 export default function ProjectsPage() {
+  const stats = getCurriculumStats();
+
   return (
     <>
-      <section className="bg-haze">
-        <div className="mx-auto max-w-5xl px-4 py-16 sm:px-6">
-          <h1 className="text-3xl sm:text-5xl">Student projects</h1>
-          <p className="mt-5 max-w-2xl text-lg">
-            Explore the 90 hands-on projects from our AY 2027–28 curriculum,
-            filterable by grade band and STEM subject. Each card shows the
-            verified learning outcome, connected subjects and SDG or curriculum
-            goal link.
+      <DomainBackdrop domain="ai" surface="ivory" className="border-b-2 border-navy/15">
+        <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+          <p className="font-heading text-xs font-bold uppercase tracking-widest text-steel">
+            Hands-on engineering tracks
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/curriculum" className="btn btn-outline">
-              View full curriculum list
+          <h1 className="mt-2 max-w-3xl text-3xl sm:text-5xl">
+            What students design, wire &amp; test
+          </h1>
+          <p className="mt-5 max-w-2xl text-lg text-ink/90">
+            Across {stats.totalProjects} structured projects, students progress
+            from simple physical structures to programmable rovers, drones, IoT
+            monitors, and AI vision experiments.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-4">
+            <Link href="/curriculum" className="btn btn-primary">
+              See grade-band overview
             </Link>
-            <Link href="/contact" className="btn btn-primary">
-              Book a consultation
+            <Link href="/contact" className="btn btn-outline">
+              Request full project list
             </Link>
           </div>
-        </div>
-      </section>
-
-      <DomainBackdrop domain="ai" surface="ivory">
-        <PageVisualBand
-          mediaIds={["drone-controller-build", "ai-computer-vision"]}
-          eyebrow="Prototype snapshots"
-          heading="Flight engineering & computer vision builds"
-          tone="light"
-        />
-
-        <div className="mx-auto max-w-5xl px-4 pb-6 sm:px-6">
-          <DomainMotionGraphic variant="ai" />
-        </div>
-
-        <div className="mx-auto max-w-5xl space-y-16 px-4 py-16 sm:px-6">
-        <ProjectsBrowser />
-
-        <section className="rounded-xl bg-navy p-8 text-cream sm:p-12">
-          <h2 className="text-2xl sm:text-3xl">
-            Want to bring these projects to your school?
-          </h2>
-          <p className="mt-3 max-w-xl text-lg text-cream/85">
-            Talk to us about matching labs, equipment and timetables to your
-            student groups.
-          </p>
-          <Link href="/contact" className="btn btn-lime-on-dark mt-6">
-            Book a consultation
-          </Link>
         </section>
-        </div>
+      </DomainBackdrop>
+
+      <PageVisualBand
+        mediaIds={["drone-controller-build", "ai-computer-vision"]}
+        eyebrow="Prototype snapshots"
+        heading="Hardware & AI builds across upper grades"
+        tone="light"
+      />
+
+      <DomainBackdrop domain="robotics" surface="ivory" className="border-y-2 border-navy/15">
+        <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+          <div className="grid gap-6 md:grid-cols-2">
+            {domainTracks.map((track, idx) => (
+              <ScrollReveal key={track.title} delayMs={idx * 70}>
+                <div className="ios-gloss-card h-full rounded-2xl border-2 border-navy p-6 sm:p-8">
+                  <span className="inline-block rounded-full bg-lime px-3 py-1 font-heading text-xs font-bold uppercase tracking-wider text-navy">
+                    {track.tag}
+                  </span>
+                  <h2 className="mt-4 text-2xl">{track.title}</h2>
+                  <p className="mt-3 text-base text-ink/90">{track.summary}</p>
+                </div>
+              </ScrollReveal>
+            ))}
+          </div>
+
+          <div className="mt-12">
+            <DomainMotionGraphic
+              variant="ai"
+              eyebrow="AI & Vision track"
+              title="How students explore machine perception"
+              caption="Interactive neural-layer visualization paired with classroom webcam and sensor exercises."
+            />
+          </div>
+        </section>
       </DomainBackdrop>
     </>
   );
 }
-

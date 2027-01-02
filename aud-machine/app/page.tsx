@@ -1,17 +1,18 @@
 import Hero from "@/components/home/Hero";
 import Pillars from "@/components/home/Pillars";
-import ProgramDataStrip from "@/components/ProgramDataStrip";
 import Labs from "@/components/home/Labs";
 import DifferenceShowcase from "@/components/home/DifferenceShowcase";
 import DomainBackdrop from "@/components/DomainBackdrop";
 import DomainMotionGraphic from "@/components/DomainMotionGraphic";
+import ProgramDataStrip from "@/components/ProgramDataStrip";
 import Method from "@/components/home/Method";
 import Pathway from "@/components/home/Pathway";
 import { Journey, Faq } from "@/components/home/Sections";
 import FinalCta from "@/components/home/FinalCta";
+import ScrollReveal from "@/components/ScrollReveal";
 
-// Step 12: Strictly zero repeated images on the homepage (3 unique Hero slides + 4 unique Lab cards),
-// plain white/ivory bands with subtle domain-specific SVG icons, and animated vector motion graphics.
+// Step 13: Executive-arranged homepage flow with fluid iOS-style scroll transitions,
+// alternating white/ivory domain icon backdrops, zero repeated images, and vector animations.
 export default function Home() {
   return (
     <>
@@ -19,34 +20,55 @@ export default function Home() {
         <Hero />
       </DomainBackdrop>
 
-      <Pillars />
+      <ScrollReveal>
+        <Pillars />
+      </ScrollReveal>
+
+      <ScrollReveal>
+        <Labs />
+      </ScrollReveal>
+
+      <DomainBackdrop domain="stem" surface="white">
+        <ScrollReveal>
+          <DifferenceShowcase />
+        </ScrollReveal>
+      </DomainBackdrop>
 
       <section className="border-t-2 border-navy/15 bg-white">
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
-          <DomainMotionGraphic variant="ecosystem" />
+          <ScrollReveal variant="scale">
+            <DomainMotionGraphic variant="ecosystem" />
+          </ScrollReveal>
         </div>
       </section>
 
-      <ProgramDataStrip tone="light" showBreakdown={false} />
-
-      <Labs />
-
-      <DomainBackdrop domain="stem" surface="white">
-        <DifferenceShowcase />
-      </DomainBackdrop>
+      <ScrollReveal>
+        <ProgramDataStrip tone="haze" showBreakdown={false} />
+      </ScrollReveal>
 
       <DomainBackdrop domain="csl" surface="ivory" className="border-t-2 border-navy/15">
-        <Method />
+        <ScrollReveal>
+          <Method />
+        </ScrollReveal>
       </DomainBackdrop>
 
-      <Pathway />
+      <ScrollReveal>
+        <Pathway />
+      </ScrollReveal>
 
       <DomainBackdrop domain="iot" surface="white">
-        <Journey />
+        <ScrollReveal>
+          <Journey />
+        </ScrollReveal>
       </DomainBackdrop>
 
-      <Faq />
-      <FinalCta />
+      <ScrollReveal>
+        <Faq />
+      </ScrollReveal>
+
+      <ScrollReveal variant="scale">
+        <FinalCta />
+      </ScrollReveal>
     </>
   );
 }
