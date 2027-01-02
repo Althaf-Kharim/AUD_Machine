@@ -286,7 +286,7 @@ return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;
 
 export function StoreProvider({ children }: { children: ReactNode }) {
 return (
-<Suspense fallback={children}>
+<Suspense fallback={null}>
   <StoreProviderInner>{children}</StoreProviderInner>
 </Suspense>
 );
